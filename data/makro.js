@@ -2,29 +2,29 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-11-27",
+  tarih: "2026-11-30",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Nvidia SE Asya durdurması + S&P CreditWatch. 10Y ~%4,8 izlemede; VIX ~26,8 izlemede. SP500 ~%8 rekor altı.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Amazon silikon ofseti + Nvidia ihracat. 10Y ~%4,94 izlemede; VIX ~23,8 izlemede. SP500 önceki rekor altı.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "~+0,16 / 10Y %4,8",
+      deger: "~+0,16 / 10Y %4,94",
       durum: "izleme",
       puanli: true,
-      detay: "26 Kas kapanış 10Y ~%4,8. Seviye %5,00 bandının altında.",
+      detay: "27 Kas kapanış 10Y ~%4,94. Seviye %5,00 bandının altında.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~26,8",
+      deger: "~23,8",
       durum: "izleme",
       puanli: true,
-      detay: "26 Kas kapanış ~26,8. ≥20 izleme, ≥30 alarm altında.",
+      detay: "27 Kas kapanış ~23,8. ≥20 izleme, ≥30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -34,7 +34,7 @@ window.MAKRO = {
       deger: "~%8 rekor altı",
       durum: "izleme",
       puanli: true,
-      detay: "25 Kas kapanış ~7183, rekor ~7819’un ~%8 altında; düzeltme eşiğinin (%10) dışında.",
+      detay: "Önceki rekor altı; düzeltme eşiğinin (%10) dışında.",
       esik: "≥10% düzeltme izleme/alarm",
       kaynak: "S&P Dow Jones"
     },
@@ -54,7 +54,7 @@ window.MAKRO = {
       deger: "~91-92 $",
       durum: "normal",
       puanli: true,
-      detay: "26-27 Kas bandı ~91-92 $. 100 $ alarm eşiği altında.",
+      detay: "Band ~91-92 $. 100 $ alarm eşiği altında.",
       esik: "> 100 $ izleme/alarm",
       kaynak: "ICE Brent"
     },
@@ -104,15 +104,23 @@ window.MAKRO = {
       ad: "Hürmüz AIS",
       deger: "düşük",
       durum: "izleme",
-      detay: "26 Kas 2, 27 sabah 0. Kısıt devam ediyor.",
+      detay: "28 Kas 5, 29 Kas 3, 30 sabah 1. Kısıt devam ediyor.",
       esik: "20+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
-      ad: "Nvidia Yönetişim / İhracat",
-      deger: "SE Asya durdurma + S&P watch",
+      ad: "Amazon Silikon",
+      deger: "Trainium dış satış planı",
       durum: "izleme",
-      detay: "26 Kas SE Asya sunucu sevkiyat durdurması (ABD kuralı). S&P AA CreditWatch negatif (yönetişim).",
+      detay: "29 Kas Bloomberg: multibillion-dollar franchise, Bezos 4. pillar.",
+      esik: "IR/sevkiyat teyidi",
+      kaynak: "Bloomberg"
+    },
+    {
+      ad: "Nvidia Yönetişim / İhracat",
+      deger: "SE Asya durdurma + kongre",
+      durum: "izleme",
+      detay: "SE Asya sunucu sevkiyat durdurması önceki. Huang kongre sorgusu bu hafta. S&P CreditWatch önceki.",
       esik: "not indirimi veya lisans teyidi",
       kaynak: "Reuters / FT / S&P"
     },
@@ -123,14 +131,6 @@ window.MAKRO = {
       detay: "~$32-44 mlr $, off-BS. Emilim ölçülmedi.",
       esik: "kilit emilim teyidi",
       kaynak: "önceki rapor"
-    },
-    {
-      ad: "Micron HBM",
-      deger: "Singapur ekipman önceki",
-      durum: "normal",
-      detay: "Taoyuan izleniyor. 2027 SCA/kılavuz bekleniyor.",
-      esik: "IR teyidi",
-      kaynak: "Micron IR"
     }
   ]
 };
