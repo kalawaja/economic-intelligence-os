@@ -2,29 +2,29 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-11-30",
+  tarih: "2026-12-01",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Amazon silikon ofseti + Nvidia ihracat. 10Y ~%4,94 izlemede; VIX ~23,8 izlemede. SP500 önceki rekor altı.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Nvidia uyum + Amazon silikon test + SpaceX-Tesla görüşme. 10Y ~%4,92 izlemede; VIX 21,96 izlemede. SP500 önceki rekor altı.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "~+0,16 / 10Y %4,94",
+      deger: "~+0,16 / 10Y %4,92",
       durum: "izleme",
       puanli: true,
-      detay: "27 Kas kapanış 10Y ~%4,94. Seviye %5,00 bandının altında.",
+      detay: "30 Kas kapanış 10Y ~%4,92. Seviye %5,00 bandının altında.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~23,8",
+      deger: "21,96",
       durum: "izleme",
       puanli: true,
-      detay: "27 Kas kapanış ~23,8. ≥20 izleme, ≥30 alarm altında.",
+      detay: "30 Kas kapanış 21,96. ≥20 izleme, ≥30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -104,33 +104,33 @@ window.MAKRO = {
       ad: "Hürmüz AIS",
       deger: "düşük",
       durum: "izleme",
-      detay: "28 Kas 5, 29 Kas 3, 30 sabah 1. Kısıt devam ediyor.",
+      detay: "30 Kas 9, 1 Ara sabah 0. 7-gün ort. ~5,7. Kısıt devam ediyor.",
       esik: "20+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
+      ad: "Nvidia Uyum / İzleme",
+      deger: "Fleet Intelligence + yeni roller",
+      durum: "izleme",
+      detay: "30 Kas Reuters: non-US neocloud’lara Fleet Intelligence zorunlu, yeni CCO/CSO/VP Huang’a rapor. Kongre bu hafta.",
+      esik: "kongre veya BIS teyidi",
+      kaynak: "Reuters"
+    },
+    {
       ad: "Amazon Silikon",
-      deger: "Trainium dış satış planı",
+      deger: "Trainium dış test",
       durum: "izleme",
-      detay: "29 Kas Bloomberg: multibillion-dollar franchise, Bezos 4. pillar.",
-      esik: "IR/sevkiyat teyidi",
-      kaynak: "Bloomberg"
+      detay: "AWS dışı test teyidi, geç 2027 hedef duruyor (re:Invent).",
+      esik: "sevkiyat teyidi",
+      kaynak: "Network World / Bloomberg"
     },
     {
-      ad: "Nvidia Yönetişim / İhracat",
-      deger: "SE Asya durdurma + kongre",
+      ad: "SpaceX-Tesla",
+      deger: "birleşme görüşmesi",
       durum: "izleme",
-      detay: "SE Asya sunucu sevkiyat durdurması önceki. Huang kongre sorgusu bu hafta. S&P CreditWatch önceki.",
-      esik: "not indirimi veya lisans teyidi",
-      kaynak: "Reuters / FT / S&P"
-    },
-    {
-      ad: "SpaceX GPU Borcu",
-      deger: "önceki pencerede fiyatlandı",
-      durum: "normal",
-      detay: "~$32-44 mlr $, off-BS. Emilim ölçülmedi.",
-      esik: "kilit emilim teyidi",
-      kaynak: "önceki rapor"
+      detay: "WSJ 29-30 Kas: all-stock, yıl sonu mümkün. İmza yok.",
+      esik: "oran veya imza",
+      kaynak: "WSJ"
     }
   ]
 };
