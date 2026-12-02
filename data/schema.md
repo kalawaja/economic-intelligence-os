@@ -70,8 +70,10 @@ Bir şirketin haritadaki rengi = en son etki kaydı. Geçmişi panelde görünü
 ```
 
 `yon`: `pozitif` (yeşil) · `negatif` (kırmızı) · `notr` (turuncu, bilinçli
-nötr). Hiç etki kaydı olmayan şirket gri görünür. Gerekçe tek cümle, rapora
-dayanmalı; spekülasyon yazılmaz.
+nötr). Başka değer (`kisit`, `iliski`, `izleme`) renk üretmez. Alan adı
+`sirket` olmalı; `id` yazılırsa okuyucu bunu şirket kimliği sayar, ama şema
+`sirket` bekler. Hiç etki kaydı olmayan şirket gri görünür. Gerekçe tek cümle,
+rapora dayanmalı; spekülasyon yazılmaz.
 
 ## sermaye (akıllı para / sermaye akışı olayları)
 

@@ -125,6 +125,8 @@
         E.push(Object.assign({ tarih: d.tarih, rapor: d.rapor }, i));
       });
       (d.etkiler || []).forEach(function (t) {
+        if (!t.sirket && typeof t.id === "string" && t.id.indexOf("sirket:") === 0) t.sirket = t.id;
+        if (!t.sirket) return;
         if (!etkiMap.has(t.sirket)) etkiMap.set(t.sirket, []);
         etkiMap.get(t.sirket).push(Object.assign({ tarih: d.tarih, rapor: d.rapor }, t));
         if (t.tema) {

@@ -68,6 +68,7 @@
       });
       (d.etkiler || []).forEach(function (e) {
         var sid = e.sirket || e.hedef;
+        if (!sid && typeof e.id === "string" && e.id.indexOf("sirket:") === 0) sid = e.id;
         if (sid) { e.sirket = sid; sirket[sid] = 1; }
         say.etki++;
         if (e.tema) temaCiftle(tema, e.tema);
