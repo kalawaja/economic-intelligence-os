@@ -3,6 +3,11 @@
   "use strict";
   var AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   var YON_CSS = { pozitif: "poz", negatif: "neg", notr: "ntr", yok: "gri" };
+  function yonNorm(yon) {
+    if (yon === "kisit") return "negatif";
+    if (yon === "iliski") return "notr";
+    return yon;
+  }
   var SEKMELER = ["sekme-agac", "sekme-temalar", "sekme-raporlar", "sekme-filtre", "sekme-iz"];
   var durum = { acik: true };
 
@@ -70,6 +75,7 @@
         var sid = e.sirket || e.hedef;
         if (!sid && typeof e.id === "string" && e.id.indexOf("sirket:") === 0) sid = e.id;
         if (sid) { e.sirket = sid; sirket[sid] = 1; }
+        e.yon = yonNorm(e.yon);
         say.etki++;
         if (e.tema) temaCiftle(tema, e.tema);
         iz.push(e);
@@ -117,7 +123,7 @@
       var ad = document.createElement("span");
       ad.className = "bugun-ad";
       var nokta = document.createElement("i");
-      nokta.className = "nokta " + (YON_CSS[k.yon] || "gri");
+      nokta.className = "nokta " + (YON_CSS[yonNorm(k.yon)] || "gri");
       ad.appendChild(nokta);
       ad.appendChild(document.createTextNode(adBul(k.sirket)));
       b.appendChild(ad);

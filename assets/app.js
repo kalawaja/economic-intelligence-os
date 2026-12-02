@@ -5,6 +5,11 @@
   var RENK = { pozitif: "#32D74B", negatif: "#FF453A", notr: "#FFA040", yok: "#5B6478" };
   var YON_AD = { pozitif: "Pozitif", negatif: "Negatif", notr: "Nötr" };
   var YON_CSS = { pozitif: "poz", negatif: "neg", notr: "ntr", yok: "gri" };
+  function yonNorm(yon) {
+    if (yon === "kisit") return "negatif";
+    if (yon === "iliski") return "notr";
+    return yon;
+  }
   var ILISKI_AD = { yatirim: "Yatırım", "satin-alma": "Satın alma", tedarik: "Tedarik", ppa: "PPA", ortaklik: "Ortaklık", rekabet: "Rekabet" };
   var ILISKI_RENK = { yatirim: "#FFA040", "satin-alma": "#B07CE8", tedarik: "#58A6FF", ppa: "#4DD6C1", ortaklik: "#7E8AA6", rekabet: "#FF453A" };
   var TIP_AD = { capex: "Capex", ma: "M&A", finansman: "Finansman", insider: "İçeriden alım" };
@@ -51,7 +56,7 @@
   }
   function renkAnahtari(id) {
     var e = sonEtki(id);
-    return e ? e.yon : "yok";
+    return e ? yonNorm(e.yon) : "yok";
   }
   function ataKume(id) {
     if (ataCache.has(id)) return ataCache.get(id);
@@ -87,8 +92,9 @@
       var e = sonEtki(n.id);
       if (!e) return;
       t++;
-      if (e.yon === "pozitif") p++;
-      else if (e.yon === "negatif") m++;
+      var yon = yonNorm(e.yon);
+      if (yon === "pozitif") p++;
+      else if (yon === "negatif") m++;
     });
     if (!t) return "yok";
     if (p > m) return "pozitif";
@@ -127,6 +133,7 @@
       (d.etkiler || []).forEach(function (t) {
         if (!t.sirket && typeof t.id === "string" && t.id.indexOf("sirket:") === 0) t.sirket = t.id;
         if (!t.sirket) return;
+        t.yon = yonNorm(t.yon);
         if (!etkiMap.has(t.sirket)) etkiMap.set(t.sirket, []);
         etkiMap.get(t.sirket).push(Object.assign({ tarih: d.tarih, rapor: d.rapor }, t));
         if (t.tema) {
@@ -464,8 +471,9 @@
     etkiler.forEach(function (t) {
       var k = el("div", "etki-kart");
       var ust = el("div", "etki-ust");
-      ust.appendChild(el("i", "nokta " + YON_CSS[t.yon]));
-      ust.appendChild(el("span", "etki-yon " + YON_CSS[t.yon], YON_AD[t.yon]));
+      var yon = yonNorm(t.yon);
+      ust.appendChild(el("i", "nokta " + YON_CSS[yon]));
+      ust.appendChild(el("span", "etki-yon " + YON_CSS[yon], YON_AD[yon]));
       ust.appendChild(el("span", "etki-tarih", tarihFmt(t.tarih)));
       if (t.tema) {
         var tn = V.get(t.tema);
@@ -594,7 +602,7 @@
     kayitlar.forEach(function (k) {
       var kart = el("div", "etki-kart");
       var ust = el("div", "etki-ust");
-      ust.appendChild(el("i", "nokta " + YON_CSS[k.yon]));
+      ust.appendChild(el("i", "nokta " + YON_CSS[yonNorm(k.yon)]));
       ust.appendChild(sirketDugmesi(k.sirket));
       ust.appendChild(el("span", "etki-tarih", tarihFmt(k.tarih)));
       kart.appendChild(ust);
