@@ -16,6 +16,46 @@
     var p = iso.split("-");
     return parseInt(p[2], 10) + " " + AYLAR[parseInt(p[1], 10) - 1] + " " + p[0];
   }
+  var ozetOnbellek = {};
+  function tezSatiri(md) {
+    if (!md) return "";
+    var satirlar = String(md).split(/\r?\n/);
+    var ham = "";
+    for (var i = 0; i < satirlar.length; i++) {
+      var m = satirlar[i].match(/^\s*#{0,6}\s*(?:[^\w\n]*\s*)?Tez:\s*(.+)\s*$/);
+      if (m) { ham = m[1]; break; }
+    }
+    if (!ham) return "";
+    return ham.replace(/\*\*|__|`/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ").trim();
+  }
+  function ozetYaz(el, metin) {
+    if (!el) return;
+    var t = metin ? String(metin).replace(/\s+/g, " ").trim() : "";
+    el.textContent = t;
+    el.classList.toggle("gizli", !t);
+  }
+  function ozetGetir(tarih, el) {
+    if (!tarih || !el) return;
+    if (Object.prototype.hasOwnProperty.call(ozetOnbellek, tarih)) {
+      if (ozetOnbellek[tarih] !== null) ozetYaz(el, ozetOnbellek[tarih]);
+      return;
+    }
+    ozetOnbellek[tarih] = null;
+    el.textContent = "";
+    el.classList.add("gizli");
+    var istenen = tarih;
+    fetch("raporlar/gunluk/" + encodeURIComponent(tarih) + ".md").then(function (res) {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.text();
+    }).then(function (md) {
+      var tez = tezSatiri(md);
+      ozetOnbellek[istenen] = tez;
+      if (el.dataset.ozetTarih === istenen) ozetYaz(el, tez);
+    }).catch(function () {
+      ozetOnbellek[istenen] = "";
+      if (el.dataset.ozetTarih === istenen) ozetYaz(el, "");
+    });
+  }
   function doluMu(d) {
     return !!((d.dugumler && d.dugumler.length) || (d.iliskiler && d.iliskiler.length) ||
       (d.etkiler && d.etkiler.length) || (d.sermaye && d.sermaye.length) || d.ozet);
@@ -62,7 +102,7 @@
     var say = { etki: 0, dugum: 0, bag: 0, sermaye: 0 };
     (window.DELTAS || []).forEach(function (d) {
       if (!aktif || d.tarih !== aktif) return;
-      if (d.ozet) ozet = d.ozet;
+      if (d.ozet && String(d.ozet).trim()) ozet = String(d.ozet).trim();
       (d.dugumler || []).forEach(function (n) {
         if (n.tur === "sirket") { sirket[n.id] = 1; say.dugum++; }
       });
@@ -104,8 +144,10 @@
       sayac.title = sayac.textContent;
     }
     if (ozetEl) {
-      ozetEl.textContent = h.ozet || "";
-      ozetEl.classList.toggle("gizli", !h.ozet);
+      ozetEl.dataset.ozetTarih = h.aktif || "";
+      if (h.ozet) ozetYaz(ozetEl, h.ozet);
+      else if (h.aktif) ozetGetir(h.aktif, ozetEl);
+      else ozetYaz(ozetEl, "");
     }
     if (!ul) return;
     ul.innerHTML = "";
