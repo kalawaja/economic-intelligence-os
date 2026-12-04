@@ -2,11 +2,11 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-03",
+  tarih: "2026-12-04",
   puan: 4,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 4/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Nvidia Senato uyum derinleşmesi + Terafab ASML kayması. 10Y ~%5,08 izlemede; VIX ~18,4 normal. SP500 önceki rekor altı.",
+  ozet: "Termometre 4/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Nvidia Senato uyum derinleşmesi + AI Accord takvimi. 10Y ~%5,08 izlemede; VIX ~18,46 normal. SP500 önceki rekor altı.",
   gostergeler: [
     {
       id: "getiri-egrisi",
@@ -14,17 +14,17 @@ window.MAKRO = {
       deger: "~+0,20 / 10Y %5,08",
       durum: "izleme",
       puanli: true,
-      detay: "2 Ara kapanış 10Y ~%5,08. Seviye %5,00 bandının üstünde.",
+      detay: "3 Ara kapanış 10Y ~%5,08. Seviye %5,00 bandının üstünde.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "18,4",
+      deger: "18,46",
       durum: "normal",
       puanli: true,
-      detay: "2 Ara kapanış ~18,4. ≥20 izleme eşiğinin altında.",
+      detay: "3 Ara kapanış ~18,46. ≥20 izleme eşiğinin altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -51,10 +51,10 @@ window.MAKRO = {
     {
       id: "brent",
       ad: "Brent Petrol",
-      deger: "~92-95 $",
+      deger: "~92 $",
       durum: "normal",
       puanli: true,
-      detay: "Band ~92-95 $. 100 $ alarm eşiği altında.",
+      detay: "~92 $. 100 $ alarm eşiği altında.",
       esik: "> 100 $ izleme/alarm",
       kaynak: "ICE Brent"
     },
@@ -104,33 +104,33 @@ window.MAKRO = {
       ad: "Hürmüz AIS",
       deger: "düşük",
       durum: "izleme",
-      detay: "2 Ara ~9-10, 3 Ara sabah 0. 7-gün ort. ~6,6 (~%8 normal). Kısıt devam ediyor.",
+      detay: "3 Ara 7, 4 Ara sabah 0. 7-gün ort. ~7,3 (~%9 normal). Kısıt devam ediyor.",
       esik: "20+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
       ad: "Nvidia Uyum / İzleme",
-      deger: "Senato kamu oturumu",
+      deger: "Senato ifadesi",
       durum: "izleme",
-      detay: "Huang hazırlanan açıklamada Megaspeed'i araştıracağını söyledi; Teter çelişkisi; Rubio işbirliği. Kongre devam.",
+      detay: "Huang kamu oturumunda sızıntı suçu + Megaspeed durdurması. Uyum derinleşiyor.",
       esik: "kongre veya BIS teyidi",
-      kaynak: "CBS / Reuters"
+      kaynak: "Reuters / TechCrunch"
     },
     {
-      ad: "Terafab ASML",
-      deger: "EUV kayması",
+      ad: "AI Accord",
+      deger: "deadline’lar",
       durum: "izleme",
-      detay: "SpaceX-Tesla Terafab ASML EUV teslimi erken 2027'ye kaydı.",
-      esik: "teslim teyidi",
-      kaynak: "The Information"
+      detay: "SpaceX/Alphabet/Meta/Nvidia 31 Ara denetçi + 31 Oca komite.",
+      esik: "uygulama metni",
+      kaynak: "Beyaz Saray"
     },
     {
       ad: "SpaceX-Tesla",
-      deger: "birleşme görüşmesi",
+      deger: "birleşme ilerlemesi",
       durum: "izleme",
-      detay: "WSJ devam: all-stock, yıl sonu mümkün. İmza yok. Terafab kayması.",
+      detay: "Denholm: ilerleme var, anlaşma yok. İmza yok.",
       esik: "oran veya imza",
-      kaynak: "WSJ"
+      kaynak: "FT / Reuters"
     }
   ]
 };
