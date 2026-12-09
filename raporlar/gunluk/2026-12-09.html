@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapor — Ağ Haritası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/rapor.css" />
+</head>
+<body>
+  <nav class="rapor-ust"><a href="../../index.html">← Ağ Haritası</a></nav>
+  <article id="rapor"></article>
+  <script type="text/markdown" id="icerik">
+# Günlük Rapor — 9 Aralık 2026
+
+*Economic Intelligence OS — pencere: 8–9 Ara*
+
+---
+
+## 🔴 Tez: Nvidia 10-Q deadline günü (9 Ara) henüz EDGAR’da dosya yok (4 Ara NT 10-Q material weakness: related-party / tone-at-the-top sürüyor) + Hürmüz 8 Ara 9 / 9 Ara sabah 7 düşük (restricted, ~%10 normal) — sıkılaşan darlık ayakta, iç kontrol ofseti deadline günü, enerji kısıtı sürüyor
+
+8–9 Ara penceresinde Nvidia’nın 4 Ara NT 10-Q’su (material weakness: related-party disclosure controls, tone-at-the-top) nedeniyle uzatılan 10-Q deadline’ı 9 Ara’da devam ediyor; EDGAR’da yeni 10-Q dosyası yok. Hürmüz AIS-görünür 8 Ara 9, 9 Ara sabah 7 geçiş (7-gün ort. ~8,7, ~%10 pre-crisis 84,8; hormuz.now restricted). Diğer 23 ad + darboğaz taramasında yeni IR/ajans eşiği yok. Microsoft AGM 8 Ara’da AI capex savunusu önceki kılavuzu teyit etti, yeni eşik yok. Dönemsel sıkılaşan darlık ayakta. Yarının testi: Nvidia 10-Q filing veya Hürmüz 20+.
+
+## ⚡ Bugün işe yarayanlar
+
+- **Nvidia iç kontrol ofseti:** 10-Q deadline 9 Ara, henüz dosya yok. Kim: AI çip yönetişim/uyum. Yarına: filing veya ek gecikme.
+- **Hürmüz AIS düşük:** 8:9 / 9 sabah 7. Kim: ofset yok. Yarına: 20+ veya resmi.
+- **Microsoft AGM:** 8 Ara AI capex savunusu, FCF pozitif ama sıkışık. Kim: hyperscaler capex. Yarına: kılavuz değişimi yok.
+- **Fed kararı:** 9 Ara 25 bp artırım bekleniyor (3,75–4,00’dan 4,00–4,25). Kim: makro. Yarına: SEP.
+
+## 🧭 Yön teyidi
+
+Son dönemsel (29 Ağu–17 Eyl): **sıkılaşan darlık — yatay-aşağı ve dar**. Bugün: **ayakta, iç kontrol ofseti deadline günü, enerji kısıtı sürüyor**. Hürmüz/Çin/Loughton devam. Geçersizleşme: (a) Aramco tam hat + Brent kalıcı <95; (b) Çin kargo + Hürmüz 50+ ve isabet durması; (c) hyperscaler capex kesimi veya bellek arz gevşemesi.
+
+## 🧱 Hareket eden darboğaz
+
+**humruz-ais:** kısıt teyidi devam (8:9 / 9 sabah 7). **nvidia-yonetisim / ic-kontrol:** 10-Q deadline günü, dosya yok. Diğerleri durağan.
+
+## 💰 Sermaye
+
+Yeni ATM / 8-K / 13D / PPA / kilit emilim yok. Microsoft AGM önceki capex teyidi, yeni sermaye olayı değil. Kotasyon ≠ sermaye.
+
+## 🌡️ Termometre
+
+**5/18 YÜKSELMİŞ** · izlemede: getiri eğrisi (10Y ~%5,01), VIX (~21,83), enflasyon (Eylül CPI %3,7 / PCE %3,4). SP500 önceki rekor altı. Brent ~91-92 $. Termometre alarmı yok. Saha: Hürmüz kısıtı + Nvidia iç kontrol ofseti (deadline günü).
+
+## 📌 Koşullu sinyaller
+
+1. Eğer Nvidia 9 Ara’ya kadar 10-Q’yu dosyalarsa → iç kontrol ofseti netleşir. Geçersizleşme: ek gecikme veya restatement.
+2. Eğer Hürmüz 20 geminin altında kalırsa → kısıt tek gün değil. Geçersizleşme: günlük 50+ ve isabet durması.
+3. Eğer Fed 25 bp artırırs + SEP daha sıkı ise → getiri baskısı sürer. Geçersizleşme: hold veya yumuşak SEP.
+4. Eğer VIX 30 üstüne çıkarsa → risk-off derinleşir. Geçersizleşme: <20 kapanış.
+5. Eğer AI Accord uygulama metni gelirse → frontier uyum ilerler. Geçersizleşme: erteleme.
+
+---
+
+**Kaynaklar:** SEC EDGAR (Nvidia NT 10-Q 4 Ara, deadline 9 Ara, dosya yok); hormuz.now (AIS 8–9 Ara); Cboe / MarketWatch (VIX ~21,83, 10Y ~%5,01); Microsoft IR / AGM (8 Ara).
+
+Bu rapor #yuppiepoff analitik haritasıdır; yatırım tavsiyesi değildir.
+  </script>
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script>
+    const md = document.getElementById("icerik").textContent;
+    document.getElementById("rapor").innerHTML = marked.parse(md);
+  </script>
+</body>
+</html>

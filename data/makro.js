@@ -2,11 +2,11 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-08",
+  tarih: "2026-12-09",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Nvidia iç kontrol ofseti (10-Q deadline 9 Ara) + SpaceX-Tesla birleşme durması. 10Y ~%5,01 izlemede; VIX 23,26 izlemede. SP500 önceki rekor altı.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı + Nvidia iç kontrol ofseti (10-Q deadline günü, dosya yok). 10Y ~%5,01 izlemede; VIX ~21,83 izlemede. SP500 önceki rekor altı.",
   gostergeler: [
     {
       id: "getiri-egrisi",
@@ -14,17 +14,17 @@ window.MAKRO = {
       deger: "~+0,20 / 10Y %5,01",
       durum: "izleme",
       puanli: true,
-      detay: "7 Ara kapanış 10Y ~%5,01. Seviye %5,00 bandının üstünde.",
+      detay: "8–9 Ara 10Y ~%5,01. Seviye %5,00 bandının üstünde.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "23,26",
+      deger: "~21,83",
       durum: "izleme",
       puanli: true,
-      detay: "7 Ara kapanış 23,26. ≥20 izleme eşiğinin üstünde.",
+      detay: "8 Ara kapanış ~21,83. ≥20 izleme eşiğinin üstünde.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -104,7 +104,7 @@ window.MAKRO = {
       ad: "Hürmüz AIS",
       deger: "düşük",
       durum: "izleme",
-      detay: "7 Ara 12, 8 Ara so far 0. 7-gün ort. ~7,7 (~%9 normal). Kısıt devam ediyor.",
+      detay: "8 Ara 9, 9 Ara sabah 7. 7-gün ort. ~8,7 (~%10 normal). Kısıt devam ediyor.",
       esik: "20+ gemi normal",
       kaynak: "hormuz.now"
     },
@@ -112,9 +112,9 @@ window.MAKRO = {
       ad: "Nvidia Uyum / İzleme",
       deger: "iç kontrol ofseti",
       durum: "izleme",
-      detay: "4 Ara NT 10-Q; material weaknesses (related-party, tone at the top). Deadline 9 Ara. Kurul soruşturması devam.",
+      detay: "4 Ara NT 10-Q; material weaknesses (related-party, tone at the top). Deadline 9 Ara, henüz dosya yok. Kurul soruşturması devam.",
       esik: "10-Q veya restatement",
-      kaynak: "SEC / edgarstat"
+      kaynak: "SEC EDGAR"
     },
     {
       ad: "Terafab ASML",
@@ -126,11 +126,11 @@ window.MAKRO = {
     },
     {
       ad: "SpaceX-Tesla",
-      deger: "birleşme durdu",
+      deger: "birleşme görüşmesi",
       durum: "izleme",
       detay: "7 Ara 8-K’ler: birleşme görüşmesi sonlandı, komiteler dağıldı. Fiyat anlaşması yok.",
       esik: "yeniden açılma veya durma",
-      kaynak: "SpaceX IR / TechSpot"
+      kaynak: "WSJ / FT"
     }
   ]
 };
