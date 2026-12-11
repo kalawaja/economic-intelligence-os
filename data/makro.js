@@ -2,36 +2,36 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-10",
+  tarih: "2026-12-11",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı (9 Ara 37 uptick, 7d ~13) + Nvidia 10-Q dosyalandı ama controls not effective. 10Y ~%4,95–5,01 izlemede; VIX ~20,73 izlemede. SP500 önceki rekor altı. Fed 25 bp artırım.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı (10 Ara 4 / 11 sabah 0-3, 7d ~13) + Nvidia Huang kapalı oturum (özür + sapma teyidi) + SpaceX Arizona zoning. 10Y ~%4,93 izlemede; VIX ~26,23 izlemede. SP500 önceki rekor altı. Fed 25 bp artırım sonrası.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "~+0,18 / 10Y %4,95–5,01",
+      deger: "~+0,15 / 10Y %4,93",
       durum: "izleme",
       puanli: true,
-      detay: "9–10 Ara 10Y ~%4,95–5,01. Seviye %5,00 bandı civarında.",
+      detay: "10–11 Ara 10Y ~%4,93. Seviye %5,00 bandı altında.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~20,73",
+      deger: "~26,23",
       durum: "izleme",
       puanli: true,
-      detay: "9 Ara kapanış ~20,73. ≥20 izleme eşiğinin üstünde.",
+      detay: "10 Ara kapanış ~26,23. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
     {
       id: "sp500",
       ad: "S&P 500 Düzeltme",
-      deger: "~%8 rekor altı",
+      deger: "~%8+ rekor altı",
       durum: "izleme",
       puanli: true,
       detay: "Önceki rekor altı; düzeltme eşiğinin (%10) dışında.",
@@ -51,17 +51,17 @@ window.MAKRO = {
     {
       id: "brent",
       ad: "Brent Petrol",
-      deger: "~90 $",
+      deger: "~87-90 $",
       durum: "normal",
       puanli: true,
-      detay: "Band ~90 $. 100 $ alarm eşiği altında.",
+      detay: "Band ~87-90 $. 100 $ alarm eşiği altında.",
       esik: "> 100 $ izleme/alarm",
       kaynak: "ICE Brent"
     },
     {
       id: "dxy",
       ad: "Dolar Endeksi (DXY)",
-      deger: "~104,9",
+      deger: "~105",
       durum: "normal",
       puanli: true,
       detay: "Stabil bant.",
@@ -71,7 +71,7 @@ window.MAKRO = {
     {
       id: "altin",
       ad: "Altın",
-      deger: "~3.790 $",
+      deger: "~3.700 $",
       durum: "normal",
       puanli: true,
       detay: "Önceki band.",
@@ -104,33 +104,33 @@ window.MAKRO = {
       ad: "Hürmüz AIS",
       deger: "düşük",
       durum: "izleme",
-      detay: "9 Ara 37 (ayın en yüksek), 7-gün ort. ~13,1 (~%15 normal). Restricted. 10 Ara sabah 0.",
+      detay: "10 Ara 4, 11 Ara sabah 0-3, 7-gün ort. ~12,7-12,9 (~%15 normal). Restricted.",
       esik: "20+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
       ad: "Nvidia Uyum / İzleme",
-      deger: "dosyalandı ama zayıflık",
+      deger: "kapalı oturum baskısı",
       durum: "izleme",
-      detay: "9 Ara 10-Q dosyalandı (sayılar aynı). Controls not effective, SEC/DOJ/Commerce soruşturmaları açık, potansiyel material fine. Huang $1 maaş.",
+      detay: "10 Ara House Intel kapalı oturum: Huang özür + sapma teyidi, cihazlar incelenmedi. 10-Q controls not effective sürüyor.",
       esik: "fine veya restatement",
-      kaynak: "SEC EDGAR"
+      kaynak: "CNN / Wired / SEC EDGAR"
     },
     {
-      ad: "Terafab ASML",
-      deger: "EUV kayması",
+      ad: "SpaceX Arizona",
+      deger: "zoning onayı",
       durum: "izleme",
-      detay: "SpaceX-Tesla Terafab ASML EUV teslimi erken 2027'ye kaydı.",
-      esik: "teslim teyidi",
-      kaynak: "The Information"
+      detay: "10 Ara Cochise County Colossus 3 ($50 mlr $, 6 GW) zoning onayı. Board of Supervisors bekliyor.",
+      esik: "tam izin",
+      kaynak: "Bloomberg / Reuters"
     },
     {
-      ad: "SpaceX-Tesla",
-      deger: "birleşme görüşmesi",
+      ad: "Nscale Monarch",
+      deger: "finansman pause",
       durum: "izleme",
-      detay: "7 Ara 8-K’ler: birleşme görüşmesi sonlandı, komiteler dağıldı. Fiyat anlaşması yok.",
-      esik: "yeniden açılma veya durma",
-      kaynak: "WSJ / FT"
+      detay: "Nvidia-backed Nscale Monarch (Anthropic $45 mlr $) inşaatı finansman gecikmesiyle pause (Q1 2027).",
+      esik: "finansman kapanışı",
+      kaynak: "Reuters / FT"
     }
   ]
 };
