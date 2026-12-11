@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 /* data/manifest.js yalnızca eklenir; baştan yazılan eksik liste commit'i durdurur.
+   Taban listesinde olup delta dosyası hiç bulunmayan boş referans düşürülebilir:
+   onu tutmak da "delta yok" hatası verir, liste kilitlenir. Delta dosyası
+   tabanda duran bir id yine silinemez.
    Kullanım (repo kökünden):
      node arac/manifest-kontrol.js [--taban <git-rev>] [--asama]
    --taban  karşılaştırılacak önceki revizyon (yoksa HEAD)
@@ -20,6 +23,19 @@ function git(args) {
     encoding: "utf8",
     stdio: ["ignore", "pipe", "ignore"],
   });
+}
+
+function deltaOnDisk(id) {
+  return fs.existsSync(path.join(ROOT, "data", "deltas", `${id}.js`));
+}
+
+function deltaInRev(rev, id) {
+  try {
+    git(["cat-file", "-e", `${rev}:data/deltas/${id}.js`]);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function parse(code, filename) {
@@ -97,7 +113,7 @@ function main() {
     if (seen.has(id)) errors.push(`yinelenen girdi: ${id}`);
     seen.add(id);
     const rel = path.join("data", "deltas", `${id}.js`);
-    if (!fs.existsSync(path.join(ROOT, rel))) errors.push(`delta dosyası yok: ${rel}`);
+    if (!deltaOnDisk(id)) errors.push(`delta dosyası yok: ${rel}`);
   }
 
   const onDisk = fs
@@ -112,8 +128,13 @@ function main() {
   if (prev.files) {
     const pos = new Map(files.map((id, i) => [id, i]));
     let last = -1;
+    let droppedDangling = 0;
     for (const id of prev.files) {
       if (!pos.has(id)) {
+        if (!deltaOnDisk(id) && !deltaInRev(taban, id)) {
+          droppedDangling++;
+          continue;
+        }
         errors.push(`silinmiş girdi (${taban} içinde vardı): ${id}`);
         continue;
       }
@@ -121,7 +142,7 @@ function main() {
       if (at < last) errors.push(`sıra bozuldu (${taban} sırası): ${id}`);
       last = Math.max(last, at);
     }
-    if (files.length < prev.files.length) {
+    if (files.length + droppedDangling < prev.files.length) {
       errors.push(`girdi sayısı azaldı: ${prev.files.length} → ${files.length}`);
     }
   } else if (prev.unreadable) {

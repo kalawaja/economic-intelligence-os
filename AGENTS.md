@@ -19,7 +19,8 @@ Commit öncesi (ve kanca, kuruluysa):
     node arac/manifest-kontrol.js
 
 Önceki bir id eksikse, sırası bozulduysa, JS ayrışmıyorsa veya id'nin
-`data/deltas/<id>.js` dosyası yoksa komut 1 ile çıkar. Kanca kurulumu:
+`data/deltas/<id>.js` dosyası yoksa komut 1 ile çıkar. İstisna: tabanda
+delta dosyası hiç bulunmayan boş referans düşürülebilir. Kanca kurulumu:
 
     git config core.hooksPath .githooks
 
