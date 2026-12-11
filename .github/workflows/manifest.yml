@@ -20,7 +20,8 @@ jobs:
           # PR ve main dışındaki push'lar yayınlanmış listeye (PR tabanı / main)
           # bakılır. main'e push, bir önceki main commit'ine bakılır.
           # Böylece main'de hiç olmayan bir id bu dalda silinebilir; main'deki
-          # bir id'yi düşürmek yine reddedilir.
+          # bir id'yi düşürmek yine reddedilir. İstisna: tabanda delta dosyası
+          # hiç yoksa o boş referans düşürülebilir (yoksa kontrol kilitlenir).
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             git fetch origin "${{ github.base_ref }}"
             taban="origin/${{ github.base_ref }}"
