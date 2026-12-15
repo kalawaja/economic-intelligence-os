@@ -2,29 +2,29 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-14",
+  tarih: "2026-12-15",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz kısıtı (13 Ara 9 / 14 ~10, 7d 14,4) + Nvidia overseas sahiplik tutma planı (Vera Rubin kiralama). 10Y ~%4,89 izlemede; VIX ~23 izlemede. SP500 önceki rekor altı.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (14:~11, 7d ~11,4) + Nvidia Çin uyumlu çip sevkiyat askısı (Reuters 15 Ara). 10Y ~%4,86 izlemede; VIX ~24,61 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "~+0,15 / 10Y %4,89",
+      deger: "~+0,14 / 10Y %4,86",
       durum: "izleme",
       puanli: true,
-      detay: "13–14 Ara 10Y ~%4,89. Seviye %5,00 bandı altında.",
+      detay: "14 Ara kapanış 10Y ~%4,86. Seviye %5,00 bandı altında.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~23",
+      deger: "~24,61",
       durum: "izleme",
       puanli: true,
-      detay: "13-14 Ara ~23. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
+      detay: "14 Ara kapanış ~24,61. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -102,19 +102,27 @@ window.MAKRO = {
   bilgi_kartlari: [
     {
       ad: "Hürmüz AIS",
-      deger: "düşük",
+      deger: "düşük restricted",
       durum: "izleme",
-      detay: "13 Ara 9, 14 Ara ~10 son 24s, 7-gün ort. 14,4 (~%17 normal). Restricted.",
-      esik: "20+ gemi normal",
+      detay: "14 Ara ~11 geçiş, 7-gün ort. ~11,4 (~%13 normal). Restricted.",
+      esik: "50+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
-      ad: "Nvidia İhracat Modeli",
-      deger: "sahiplik tutma",
+      ad: "Nvidia İhracat / Çin",
+      deger: "uyumlu sevkiyat askı",
       durum: "izleme",
-      detay: "10 Ara kapalı oturum: overseas sistem sahipliği tutma, Vera Rubin yalnız kiralama (denetim + lisans). Detay/8-K yok.",
-      esik: "uygulama veya geri çekme",
+      detay: "15 Ara Reuters: Çin müşterilerine uyumlu AI çip (L20, RTX Pro) sevkiyatı askıya alındı; RTX Pro 5500 iptal. Strateji tersine dönüşü.",
+      esik: "resmi teyit veya ofset",
       kaynak: "Reuters"
+    },
+    {
+      ad: "Nvidia-Amazon Finansman",
+      deger: "364 gün ödeme",
+      durum: "izleme",
+      detay: "FT: Amazon’a on mlr $ GPU için 364 güne kadar ödeme süresi. AR/DSO yükselişi.",
+      esik: "tahsilat normalleşmesi",
+      kaynak: "FT"
     }
   ]
 };
