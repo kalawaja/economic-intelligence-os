@@ -1,1 +1,18 @@
-$(cat /tmp/report_files/2026-12-16.html)
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Günlük Rapor — 16 Aralık 2026</title>
+<link rel="stylesheet" href="../../assets/rapor.css">
+<script src="../../assets/vendor/marked.min.js"></script>
+</head>
+<body>
+<nav class="rapor-ust"><a href="../../index.html">← Ağ Haritası</a></nav>
+<article id="rapor"></article>
+<script>
+fetch('./2026-12-16.md').then(r => r.text()).then(md => {
+  document.getElementById('rapor').innerHTML = marked.parse(md);
+});
+</script>
+</body>
+</html>
