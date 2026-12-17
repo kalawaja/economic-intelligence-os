@@ -2,29 +2,29 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-16",
+  tarih: "2026-12-17",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (15 Ara 6 geçiş / 16 sabah 0, 7d ~11,4) + Tesla AB Assisted Driving onayı (Reuters 15 Ara) + SpaceX Suriye Starlink lisansı (Reuters 15 Ara). 10Y ~%4,84 izlemede; VIX ~25,4 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (16:7, 17 sabah düşük) + Micron-Apple $8,5 mlr $ ABD bellek ortaklığı + Tesla CA sürücüsüz izin başvurusu. 10Y ~%4,84 izlemede; VIX ~23,77 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "10Y ~%4,84",
+      deger: "~+0,17 / 10Y %4,84",
       durum: "izleme",
       puanli: true,
-      detay: "15–16 Ara 10Y ~%4,84. Seviye %5,00 bandı altında.",
+      detay: "16 Ara civarı 10Y ~%4,84. Seviye %5,00 bandı altında.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~25,4",
+      deger: "~23,77",
       durum: "izleme",
       puanli: true,
-      detay: "15–16 Ara ~25,4. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
+      detay: "16 Ara kapanış ~23,77. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -102,26 +102,34 @@ window.MAKRO = {
   bilgi_kartlari: [
     {
       ad: "Hürmüz AIS",
-      deger: "15:6 / 16 sabah 0",
+      deger: "düşük restricted",
       durum: "izleme",
-      detay: "15 Ara 6 geçiş, 16 sabah 0, 7-gün ort. ~11,4 (baseline ~85’in ~%13’ü). Restricted.",
+      detay: "16 Ara 7 geçiş, 17 sabah ~1-2 (7d düşük, ~%10 normal). Restricted.",
       esik: "50+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
-      ad: "Tesla AB Onayı",
-      deger: "Assisted Driving hands-free",
+      ad: "Micron-Apple Bellek",
+      deger: "$8,5 mlr $ ABD ortaklık",
       durum: "izleme",
-      detay: "15 Ara Reuters: AB üye devletleri Assisted Driving (hands-free) sistemini AB genelinde onayladı; Hollanda RDW yetkisi bloğa genişliyor, rollout Komisyon yayını sonrası.",
-      esik: "Komisyon yayını",
-      kaynak: "Reuters"
+      detay: "16 Ara: Manassas LPDDR5X (Apple 5G modem) 2028+, Micron >$1 mlr $ yatırım. Domestik tedarik.",
+      esik: "üretim başlangıcı",
+      kaynak: "Apple/Micron IR + Reuters"
     },
     {
-      ad: "SpaceX Suriye Starlink",
-      deger: "ülke geneli lisans",
+      ad: "Tesla Otonomi",
+      deger: "CA driverless başvuru",
       durum: "izleme",
-      detay: "15 Ara Reuters: Suriye ülke genelinde Starlink lisansı (iletişim bakanı huzurunda imza).",
-      esik: "ticari lansman",
+      detay: "16-17 Ara: Kaliforniya DMV sürücüsüz test izni başvurusu (incelemede).",
+      esik: "onay veya ret",
+      kaynak: "Reuters/Bloomberg"
+    },
+    {
+      ad: "Nvidia İhracat / Çin",
+      deger: "uyumlu sevkiyat askı",
+      durum: "izleme",
+      detay: "15 Ara Reuters: Çin müşterilerine uyumlu AI çip (L20, RTX Pro) sevkiyatı askıya alındı; RTX Pro 5500 iptal. Strateji tersine dönüşü. Sürüyor.",
+      esik: "resmi teyit veya ofset",
       kaynak: "Reuters"
     }
   ]
