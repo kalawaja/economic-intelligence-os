@@ -2,16 +2,16 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-17",
+  tarih: "2026-12-18",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (16:7, 17 sabah düşük) + Micron-Apple $8,5 mlr $ ABD bellek ortaklığı + Tesla CA sürücüsüz izin başvurusu. 10Y ~%4,84 izlemede; VIX ~23,77 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (17:11, 18 sabah 0) + Nvidia Lutnick ~127k H200 lisans + overseas revenue-share teklifi + Micron rekor FQ1. 10Y ~%4,99 izlemede; VIX ~20,38 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "~+0,17 / 10Y %4,84",
+      deger: "~+0,18 / 10Y %4,99",
       durum: "izleme",
       puanli: true,
       detay: "16 Ara civarı 10Y ~%4,84. Seviye %5,00 bandı altında.",
@@ -21,10 +21,10 @@ window.MAKRO = {
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~23,77",
+      deger: "~20,38",
       durum: "izleme",
       puanli: true,
-      detay: "16 Ara kapanış ~23,77. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
+      detay: "16 Ara kapanış ~20,38. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
