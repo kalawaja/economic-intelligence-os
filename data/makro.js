@@ -2,29 +2,29 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-18",
+  tarih: "2026-12-21",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (17:11, 18 sabah 0) + Nvidia Lutnick ~127k H200 lisans + overseas revenue-share teklifi + Micron rekor FQ1. 10Y ~%4,99 izlemede; VIX ~20,38 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (19:9 / 20:8 / 21 sabah 0) + Nvidia Sheba sağlık AI lab + Siemens Energy Mısır servis. 10Y ~%4,98-4,99 izlemede; VIX ~17-20 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "~+0,18 / 10Y %4,99",
+      deger: "~+0,18 / 10Y %4,98-4,99",
       durum: "izleme",
       puanli: true,
-      detay: "16 Ara civarı 10Y ~%4,84. Seviye %5,00 bandı altında.",
+      detay: "21 Ara civarı 10Y ~%4,98-4,99. Seviye %5,00 bandı altında.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~20,38",
+      deger: "~17-20",
       durum: "izleme",
       puanli: true,
-      detay: "16 Ara kapanış ~20,38. ≥20 izleme eşiğinin üstünde, 30 alarm altında.",
+      detay: "21 Ara civarı ~17-20. ≥20 izleme eşiğinin üstünde veya yakın, 30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -61,7 +61,7 @@ window.MAKRO = {
     {
       id: "dxy",
       ad: "Dolar Endeksi (DXY)",
-      deger: "~105",
+      deger: "~105-106",
       durum: "normal",
       puanli: true,
       detay: "Stabil bant.",
@@ -71,7 +71,7 @@ window.MAKRO = {
     {
       id: "altin",
       ad: "Altın",
-      deger: "~3.700 $",
+      deger: "~3.680 $",
       durum: "normal",
       puanli: true,
       detay: "Önceki band.",
@@ -81,7 +81,7 @@ window.MAKRO = {
     {
       id: "bitcoin",
       ad: "Bitcoin",
-      deger: "~47.000 $",
+      deger: "~46.000 $",
       durum: "normal",
       puanli: true,
       detay: "Önceki bant.",
@@ -104,31 +104,31 @@ window.MAKRO = {
       ad: "Hürmüz AIS",
       deger: "düşük restricted",
       durum: "izleme",
-      detay: "16 Ara 7 geçiş, 17 sabah ~1-2 (7d düşük, ~%10 normal). Restricted.",
+      detay: "19 Ara 9, 20 Ara 8 geçiş, 21 sabah 0 (7d 9,1, ~%11 normal). Restricted.",
       esik: "50+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
-      ad: "Micron-Apple Bellek",
-      deger: "$8,5 mlr $ ABD ortaklık",
+      ad: "Nvidia Sheba",
+      deger: "sağlık AI lab Sderot",
       durum: "izleme",
-      detay: "16 Ara: Manassas LPDDR5X (Apple 5G modem) 2028+, Micron >$1 mlr $ yatırım. Domestik tedarik.",
-      esik: "üretim başlangıcı",
-      kaynak: "Apple/Micron IR + Reuters"
+      detay: "20 Ara: ~$21 mn kamu hibesi, Nvidia compute + modeller, ~10 bin kişi kohort.",
+      esik: "altyapı teslimi",
+      kaynak: "Reuters"
     },
     {
-      ad: "Tesla Otonomi",
-      deger: "CA driverless başvuru",
+      ad: "Siemens Energy Mısır",
+      deger: "€2,7 mlr $ servis",
       durum: "izleme",
-      detay: "16-17 Ara: Kaliforniya DMV sürücüsüz test izni başvurusu (incelemede).",
-      esik: "onay veya ret",
-      kaynak: "Reuters/Bloomberg"
+      detay: "18-21 Ara: üç santral (14,4 GW) için 12 yıl bakım sözleşmesi.",
+      esik: "kapsam teyidi",
+      kaynak: "IR/haber"
     },
     {
       ad: "Nvidia İhracat / Çin",
-      deger: "uyumlu sevkiyat askı",
+      deger: "iç uyum, yeni kural yok",
       durum: "izleme",
-      detay: "15 Ara Reuters: Çin müşterilerine uyumlu AI çip (L20, RTX Pro) sevkiyatı askıya alındı; RTX Pro 5500 iptal. Strateji tersine dönüşü. Sürüyor.",
+      detay: "19 Ara Trump: Lutnick-Bessent anlaşmazlık 'düzeltildi'. Model teklifi sürüyor.",
       esik: "resmi teyit veya ofset",
       kaynak: "Reuters"
     }
