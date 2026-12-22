@@ -22,13 +22,5 @@ window.DELTAS.push({
       gerekce: "24 Eyl ~328 mn Class A kilit dilimi serbest kaldı; emilim gücü arz baskısı testi olarak önde"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:spacex",
-      tip: "kilit",
-      tutar_musd: null,
-      kesinlik: 1.0,
-      gerekce: "Prospectus 180-gün kilit dilimi (~328 mn Class A) 24 Eyl itibarıyla serbest; emilim izleniyor"
-    }
-  ]
+  sermaye: []
 });

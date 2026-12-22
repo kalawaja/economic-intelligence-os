@@ -22,13 +22,5 @@ window.DELTAS.push({
       gerekce: "24 Eyl kilit dilimi emilim testi ve 9/24 Eki takvimi sürüyor; yeni uçuş olayı yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:nvidia",
-      tur: "buyback",
-      tutar_musd: 150000,
-      kesinlik: 1.0,
-      gerekce: "Ek 150 mlr $ authorization; toplam ~235 mlr $; board onayı 28 Eyl; fiilî alım temposu henüz teyitsiz"
-    }
-  ]
+  sermaye: []
 });

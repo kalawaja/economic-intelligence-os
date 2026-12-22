@@ -23,13 +23,5 @@ window.DELTAS.push({
       gerekce: "Amazon 20 yıl offtake 690 MW; uprate 190 MW ve >3 mlr $ tesis yatırımı Constellation tarafında; lisans uzatma zemini"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:constellation",
-      tur: "sozlesme",
-      tutar_musd: 3000,
-      kesinlik: 0.8,
-      gerekce: "IR: PPA >3 mlr $ Calvert Cliffs yatırımını mümkün kılar; Amazon nakit tutarı açıklanmadı"
-    }
-  ]
+  sermaye: []
 });

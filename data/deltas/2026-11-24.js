@@ -5,7 +5,7 @@ window.DELTA_2026_11_24 = {
   rapor: "raporlar/gunluk/2026-11-24.md",
   etkiler: [
     {
-      id: "sirket:nvidia",
+      sirket: "sirket:nvidia",
       yon: "pozitif",
       gerekce: "Kurul Huang’ı 23 Kas’ta CEO olarak geri getirdi (hükümet girdisi) — AI çip liderliği yönetişim belirsizliği kısmen azaldı; SEC muhasebe + CA subpoena ofseti sürüyor."
     }

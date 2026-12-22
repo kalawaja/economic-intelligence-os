@@ -36,18 +36,5 @@ window.DELTAS.push({
       gerekce: "~95 mlr $ equity planı (35 mlr $ halka arz + 60 mlr $ ATM) AI altyapı harcaması için; 25 mlr $ common 5x oversubscribed. Yeni sermaye planı, kapanış/ATM zamanı belirsiz"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:spacex",
-      tutar_musd: 40000,
-      kesinlik: 0.75,
-      aciklama: "26 Eki IR/8-K: Apollo yönetimli varlık ile ~40 mlr $ master finance lease bağlayıcı taahhüt (Nvidia Vera Rubin). Kapanış beklenen yıl sonu, lease H1 2027. Pricing henüz yok — taahhüt."
-    },
-    {
-      sirket: "sirket:meta",
-      tutar_musd: 95000,
-      kesinlik: 0.6,
-      aciklama: "26 Eki plan: ~35 mlr $ common/preferred halka arz + 60 mlr $ ATM. 27 Eki 25 mlr $ common 5x oversubscribed (Bloomberg). ATM zamanı belirsiz — plan."
-    }
-  ]
+  sermaye: []
 });

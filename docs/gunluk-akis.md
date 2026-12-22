@@ -19,6 +19,16 @@ deltasını da üret:
    ilgili şirket için etki kaydı (`pozitif`/`negatif`/`notr` + rapora dayanan
    tek cümle gerekçe + varsa tema) ve sermaye olayları (capex, M&A,
    finansman, içeriden alım).
+   Zorunlu alan adları ve değerler:
+   - etki kaydı şirket alanı `sirket` olmalı (`id` yazma)
+   - `yon` yalnızca `pozitif`, `negatif` veya `notr` (`kisit`, `iliski`,
+     `izleme`, `nötr` yazma)
+   - `tema` varsa `tema:` önekli mevcut düğüm id'si olmalı; yeni konu
+     geçiyorsa önce `tur: "tema"` düğümünü tanımla
+   - sermaye kaydı `hedef` + `tip` kullanır (`sirket`/`id`/`tur` yazma);
+     `tip` yalnızca `capex` / `ma` / `finansman` / `insider`
+   - etki veya sermaye yazılan şirket düğümü haritada yoksa önce düğümü ekle
+   - makro gösterge (`makro:vix` gibi) etki kaydı değildir
 2. Kimlik tutarlılığı için önce `data/deltas/` içindeki son dosyalara bak;
    var olan varlıklar için aynı id'yi kullan (`sirket:sk-hynix` gibi), yeni
    varlıklara aynı kurala uygun yeni id ver.
@@ -30,9 +40,14 @@ deltasını da üret:
 4. Raporu iki biçimde kaydet: `raporlar/gunluk/YYYY-AA-GG.md` (kanonik metin)
    ve `raporlar/gunluk/YYYY-AA-GG.html` (okunabilir ikiz —
    `docs/gunluk-akis.md` içindeki şablona markdown aynen gömülür; şablondaki
-   `{md}` yerine rapor metni, `{on}` yerine `../..` yazılır).
+   `{md}` yerine rapor metni, `{on}` yerine `../..` yazılır). HTML ikizi
+   atlanmaz. Kısayol: `python3 arac/rapor-html.py raporlar/gunluk/YYYY-AA-GG.md`.
+   Şablondaki marked yolu `{on}/assets/vendor/marked.min.js` kalır
+   (günlük klasörde `../../assets/vendor/marked.min.js`).
 5. Kullanıcıya push edilecek dosyaları ver: delta + .md + .html. Manifest
    için yalnızca id'yi ver; eklemeyi klondaki betik yapar.
+6. Push öncesi `node arac/dogrula.js` çalıştır; HATA varsa düzeltmeden
+   gönderme.
 
 Etki kayıtları spekülasyon içermez; yalnızca rapordaki bilgiye dayanır.
 Delta dosyaları ve manifest geçmişe dönük değiştirilmez, yalnızca eklenir.
@@ -48,6 +63,7 @@ verdikten sonra, bunları yerel klasördeki aynı yerlere koy ve:
     git config core.hooksPath .githooks
     node arac/manifest-ekle.js YYYY-AA-GG
     node arac/manifest-kontrol.js
+    node arac/dogrula.js
     git add raporlar/gunluk/YYYY-AA-GG.md raporlar/gunluk/YYYY-AA-GG.html \
             data/deltas/YYYY-AA-GG.js data/manifest.js data/makro.js
     git commit -m "rapor: YYYY-AA-GG"
@@ -60,8 +76,10 @@ satırlar ve sıra durur.
 
 `node arac/manifest-kontrol.js` zorunludur: önceki id eksikse, sıra
 bozulduysa veya delta dosyası yoksa çıkar ve commit kancası da aynı kontrolü
-yapar. Şema kontrolü (Node kuruluysa): `node arac/dogrula.js`
-(.html ikizi eksikse uyarı verir.)
+yapar. `node arac/dogrula.js` de zorunludur: çıkış kodu 0 olmalı. Sık
+hatalar: etki alanında `id` yerine `sirket`, izin verilmeyen `yon`,
+eksik `.html` ikizi, `tema:` öneksiz konu, sermayede `hedef`/`tip` yerine
+başka alan adları.
 
 1-2 dakika içinde GitHub Pages sitesi de güncellenir; yerelde `index.html`
 zaten anında günceldir.

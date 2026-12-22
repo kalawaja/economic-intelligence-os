@@ -36,13 +36,5 @@ window.DELTAS.push({
       gerekce: "24 Eyl kilit dilimi emilim testi ve 9/24 Eki takvimi sürüyor; Flight 14 önceki pakette"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:caterpillar",
-      tur: "satin-alma",
-      tutar_musd: null,
-      kesinlik: 0.5,
-      gerekce: "Fabick Cat dealership alım anlaşması IR 29 Eyl; tutar ve kapanış şartı açıklanmadı"
-    }
-  ]
+  sermaye: []
 });

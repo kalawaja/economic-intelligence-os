@@ -4,7 +4,9 @@ window.DELTAS.push({
   tarih: "2026-11-11",
   rapor: "raporlar/gunluk/2026-11-11.html",
   ozet: "SpaceX Starbase ~$24 mlr $ gaz santrali + super-compute planı (9 Aralık hearing sürüyor); Nvidia yönetişim riski devam; Micron Taoyuan pause sürüyor; Hürmüz AIS düşük — sıkılaşan darlık ayakta, AI güç kısıtı saha planıyla ofset deneniyor",
-  dugumler: [],
+  dugumler: [
+    { id: "tema:hbm-cowos", tur: "tema", ad: "HBM / CoWoS" }
+  ],
   iliskiler: [],
   etkiler: [
     {
@@ -29,12 +31,5 @@ window.DELTAS.push({
       gerekce: "Taoyuan Fab 11E ($4,5 mlr $ HBM/DRAM 2028) inşaatı iş uyuşmazlığı nedeniyle duraklatıldı. Müzakere sürüyor, restart teyidi yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:spacex",
-      tutar_musd: 24000,
-      kesinlik: 0.5,
-      aciklama: "Starbase kamu duyurusu: ~$24 mlr $ gaz ateşli santral + super-compute tesis (444 dönüm, vergi indirimi + Chapter 380, 9 Aralık hearing). Onay ve kapanış yok — plan."
-    }
-  ]
+  sermaye: []
 });

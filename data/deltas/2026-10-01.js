@@ -36,13 +36,5 @@ window.DELTAS.push({
       gerekce: "24 Eyl dilim emilimi açık; sonraki kilit 9 Eki / 24 Eki — yeni uçuş/kilit olayı yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:micron",
-      tur: "sozlesme",
-      tutar_musd: null,
-      kesinlik: 1.0,
-      gerekce: "26 SCA imzalı; takvim 2027 HBM bit arzının büyük kısmı sözleşmeli (tutar toplanmadı)"
-    }
-  ]
+  sermaye: []
 });

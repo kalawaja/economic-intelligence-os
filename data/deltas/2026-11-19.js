@@ -5,17 +5,17 @@ window.DELTAS.push({
   rapor: "raporlar/gunluk/2026-11-19.md",
   etkiler: [
     {
-      id: "sirket:nvidia",
+      sirket: "sirket:nvidia",
       yon: "pozitif",
       gerekce: "Q3 $115,8 mlr $ (+%103) + Q4 $130 mlr $ kılavuz teyit; Kress geçici teyit, Huang dönüş kapalı — AI çip liderliği sonuçlarla ofset, yönetişim açık."
     },
     {
-      id: "sirket:micron",
+      sirket: "sirket:micron",
       yon: "pozitif",
       gerekce: "Nvidia tedarik taahhütleri $390 mlr $ (çoğu bellek, önceki $279 mlr $) — HBM darlığı talep tarafı teyit."
     },
     {
-      id: "sirket:spacex",
+      sirket: "sirket:spacex",
       yon: "notr",
       gerekce: "Starbase planı proposal sürüyor, yeni sermaye/kilit emilim yok."
     }

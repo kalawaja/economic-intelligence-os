@@ -43,7 +43,11 @@ for (const d of deltas) {
   if (d.rapor && d.rapor.endsWith(".md") && !fs.existsSync(path.join(ROOT, d.rapor.replace(/\.md$/, ".html"))))
     warn.push(`${d.tarih}: raporun .html ikizi yok: ${d.rapor.replace(/\.md$/, ".html")}`);
   for (const n of d.dugumler || []) {
-    if (!n.id || !n.tur || !n.ad) errors.push(`${d.tarih}: eksik düğüm alanı: ${JSON.stringify(n)}`);
+    // İlk tanımda id/tur/ad zorunlu. Sonraki deltalar aynı id ile alan
+    // güncelleyebilir; boş bırakılan alanlar birleşimde korunur (schema.md).
+    if (!n.id) errors.push(`${d.tarih}: eksik düğüm alanı: ${JSON.stringify(n)}`);
+    else if (!nodes.has(n.id) && (!n.tur || !n.ad))
+      errors.push(`${d.tarih}: eksik düğüm alanı: ${JSON.stringify(n)}`);
     const prev = nodes.get(n.id);
     nodes.set(n.id, Object.assign({}, prev, n));
   }

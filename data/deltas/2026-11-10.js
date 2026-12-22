@@ -36,14 +36,5 @@ window.DELTAS.push({
       gerekce: "Taoyuan Fab 11E inşaat duraklaması sürüyor (müzakere). Mekanizma: HBM kapasite sürtünmesi devam"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:spacex",
-      tur: "plan-capex-guc",
-      tutar: 24000,
-      birim: "mln $",
-      kesinlik: 0.6,
-      gerekce: "Starbase gaz santrali + super-compute ~$24 mlr $ planı, vergi indirimi başvurusu, hearing 9 Aralık (onay yok)"
-    }
-  ]
+  sermaye: []
 });

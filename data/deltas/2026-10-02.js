@@ -29,13 +29,5 @@ window.DELTAS.push({
       gerekce: "Sonraki kilit 9 Eki / 24 Eki; pencerede yeni uçuş veya emilim teyidi yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:amazon",
-      tur: "ppa",
-      tutar_musd: null,
-      kesinlik: 1.0,
-      gerekce: "Constellation IR 30 Eyl: 20 yıl, 690 MW; Amazon nakit tutarı açıklanmadı; >3 mlr $ tesis yatırımı karşı tarafta"
-    }
-  ]
+  sermaye: []
 });

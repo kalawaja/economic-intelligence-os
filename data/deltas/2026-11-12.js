@@ -29,12 +29,5 @@ window.DELTAS.push({
       gerekce: "Taoyuan Fab 11E ($4,5 mlr $ HBM/DRAM 2028) inşaatı iş uyuşmazlığı nedeniyle duraklatıldı. Sendika görüşmeleri çöktü, restart teyidi yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:spacex",
-      tutar_musd: 24000,
-      kesinlik: 0.5,
-      aciklama: "Starbase kamu duyurusu: ~$24 mlr $ gaz ateşli santral + super-compute tesis (444 dönüm, vergi indirimi + Chapter 380, 9 Aralık hearing, 748 MW izin başvurusu). Onay ve kapanış yok — plan."
-    }
-  ]
+  sermaye: []
 });

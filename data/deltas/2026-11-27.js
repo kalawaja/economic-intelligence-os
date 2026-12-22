@@ -5,17 +5,17 @@ window.DELTA_2026_11_27 = {
   rapor: "raporlar/gunluk/2026-11-27.md",
   etkiler: [
     {
-      id: "sirket:nvidia",
+      sirket: "sirket:nvidia",
       yon: "negatif",
       gerekce: "Nvidia 26 Kas’ta Dell/Supermicro’ya Malezya, Singapur, Tayland, Endonezya’ya sunucu sevkiyatını durdurma talimatı verdi (ABD 19 Kas lisans kuralı). S&P AA notunu CreditWatch negatif’e aldı (yönetişim). İhracat kısıtı + yönetişim ofseti derinleşiyor, sermaye değil."
     },
     {
-      id: "sirket:asml",
+      sirket: "sirket:asml",
       yon: "notr",
       gerekce: "Hollanda hükümeti ABD MATCH bill’ini engellemeye devam ediyor. NDAA’ya henüz eklenmedi, kısıt değişikliği yok. Tarife muafiyeti önceki."
     },
     {
-      id: "sirket:spacex",
+      sirket: "sirket:spacex",
       yon: "notr",
       gerekce: "Starmind FCC onayı önceki pencerede. Yeni IR/ajans eşiği yok."
     }

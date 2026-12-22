@@ -5,22 +5,22 @@ window.DELTA_2026_11_30 = {
   rapor: "raporlar/gunluk/2026-11-30.md",
   etkiler: [
     {
-      id: "sirket:amazon",
+      sirket: "sirket:amazon",
       yon: "pozitif",
       gerekce: "Amazon 29 Kas Bloomberg’de Trainium AI çiplerini diğer şirketlere satma işini multibillion-dollar franchise (Bezos 4. pillar, DeSantis teyidi) olarak büyütüyor. AI silikon rekabeti ofseti, sermaye değil."
     },
     {
-      id: "sirket:nvidia",
+      sirket: "sirket:nvidia",
       yon: "negatif",
       gerekce: "SE Asya sunucu sevkiyat durdurması önceki pencerede. Huang kongre sorgusu bu hafta. İhracat kısıtı + yönetişim ofseti sürüyor, Amazon silikon rekabeti ek baskı."
     },
     {
-      id: "sirket:asml",
+      sirket: "sirket:asml",
       yon: "notr",
       gerekce: "Fransa Hollanda’yı MATCH bill’de destekliyor (önceki direnç). NDAA’ya henüz eklenmedi, kısıt değişikliği yok."
     },
     {
-      id: "sirket:spacex",
+      sirket: "sirket:spacex",
       yon: "notr",
       gerekce: "Starmind FCC ve Starbase planı önceki. Yeni IR/ajans eşiği yok."
     }

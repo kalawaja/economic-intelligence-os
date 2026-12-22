@@ -29,12 +29,5 @@ window.DELTAS.push({
       gerekce: "SpaceX çip alımı için ~40 mlr $ borç kapanış iddiası (Musk/Bloomberg 25 Eki), sipariş bağlandı iddia. Microsoft güç kısıtı kapasite dağıtımını yavaşlatabilir. Yeni IR teyidi yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:spacex",
-      tutar_musd: 40000,
-      kesinlik: 0.5,
-      aciklama: "25 Eki Musk iddiası / Bloomberg: ~40 mlr $ Nvidia GPU borcu kapanış. Yüksek faiz önceki pricing. Detay, lender, term sheet IR yok — iddia."
-    }
-  ]
+  sermaye: []
 });

@@ -36,13 +36,5 @@ window.DELTAS.push({
       gerekce: "9 Eki kilit dilimi (en fazla ~328 mn hisse) henüz açılmadı; pencerede emilim veya yeni uçuş yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:amazon",
-      tur: "spv",
-      tutar_musd: 8000,
-      kesinlik: 0.4,
-      gerekce: "FT/Bloomberg: ~8 mlr $ Grace Blackwell SPV + kiralama görüşmesi; imza ve 8-K yok"
-    }
-  ]
+  sermaye: []
 });

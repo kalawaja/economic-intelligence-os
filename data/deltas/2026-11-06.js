@@ -71,13 +71,5 @@ window.DELTAS.push({
       gerekce: "Önceki $15 mlr $ tahvil + ABD data center kısıtı riski. Sermaye akışı ofset potansiyeli"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:apple",
-      tur: "tahvil",
-      tutar_musd: 7500,
-      kesinlik: 0.95,
-      gerekce: "Yedi parçalı ABD dolar tahvil, ~$31 mlr sipariş (Reuters/Bloomberg 5 Kas). Genel kurumsal amaç, buyback dahil"
-    }
-  ]
+  sermaye: []
 });
