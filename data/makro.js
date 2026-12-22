@@ -2,11 +2,11 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-21",
+  tarih: "2026-12-22",
   puan: 5,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (19:9 / 20:8 / 21 sabah 0) + Nvidia Sheba sağlık AI lab + Siemens Energy Mısır servis. 10Y ~%4,98-4,99 izlemede; VIX ~17-20 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
+  ozet: "Termometre 5/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (21:5 / 22 sabah 0) + Kongre AI çip ihracat paketi + SpaceX Flight 16. 10Y ~%4,98-4,99 izlemede; VIX ~17-20 izlemede. SP500 önceki rekor altı. Fed artırım sonrası.",
   gostergeler: [
     {
       id: "getiri-egrisi",
@@ -14,7 +14,7 @@ window.MAKRO = {
       deger: "~+0,18 / 10Y %4,98-4,99",
       durum: "izleme",
       puanli: true,
-      detay: "21 Ara civarı 10Y ~%4,98-4,99. Seviye %5,00 bandı altında.",
+      detay: "22 Ara civarı 10Y ~%4,98-4,99. Seviye %5,00 bandı altında.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
@@ -24,7 +24,7 @@ window.MAKRO = {
       deger: "~17-20",
       durum: "izleme",
       puanli: true,
-      detay: "21 Ara civarı ~17-20. ≥20 izleme eşiğinin üstünde veya yakın, 30 alarm altında.",
+      detay: "22 Ara civarı ~17-20. ≥20 izleme eşiğinin üstünde veya yakın, 30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -104,33 +104,33 @@ window.MAKRO = {
       ad: "Hürmüz AIS",
       deger: "düşük restricted",
       durum: "izleme",
-      detay: "19 Ara 9, 20 Ara 8 geçiş, 21 sabah 0 (7d 9,1, ~%11 normal). Restricted.",
+      detay: "21 Ara 5, 22 sabah 0 geçiş (7d ~9,0, ~%10 normal). Restricted.",
       esik: "50+ gemi normal",
       kaynak: "hormuz.now"
     },
     {
-      ad: "Nvidia Sheba",
-      deger: "sağlık AI lab Sderot",
+      ad: "Kongre İhracat Paketi",
+      deger: "S.6088 331-0 geçti",
       durum: "izleme",
-      detay: "20 Ara: ~$21 mn kamu hibesi, Nvidia compute + modeller, ~10 bin kişi kohort.",
-      esik: "altyapı teslimi",
-      kaynak: "Reuters"
+      detay: "21 Ara: AI Overwatch + Chip Security + MATCH Act, Trump imzasına. Presumption of denial.",
+      esik: "imza veya veto",
+      kaynak: "CNBC/Roll Call"
     },
     {
-      ad: "Siemens Energy Mısır",
-      deger: "€2,7 mlr $ servis",
+      ad: "SpaceX Flight 16",
+      deger: "booster catch + V3",
       durum: "izleme",
-      detay: "18-21 Ara: üç santral (14,4 GW) için 12 yıl bakım sözleşmesi.",
-      esik: "kapsam teyidi",
-      kaynak: "IR/haber"
+      detay: "21 Ara: Super Heavy V3 tower catch, Ship Starlink V3 deploy. Ship catch 22 Ara.",
+      esik: "ship catch",
+      kaynak: "Reuters/Space"
     },
     {
       ad: "Nvidia İhracat / Çin",
-      deger: "iç uyum, yeni kural yok",
+      deger: "yasalaşma yolunda",
       durum: "izleme",
-      detay: "19 Ara Trump: Lutnick-Bessent anlaşmazlık 'düzeltildi'. Model teklifi sürüyor.",
-      esik: "resmi teyit veya ofset",
-      kaynak: "Reuters"
+      detay: "Kongre paketi Trump’a. Huang “I’m all in”. Model teklifi sürüyor.",
+      esik: "imza veya resmi uygulama",
+      kaynak: "CNBC/The National"
     }
   ]
 };
