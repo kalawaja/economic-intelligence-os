@@ -29,13 +29,5 @@ window.DELTAS.push({
       gerekce: "Üçüncü buyback dilimi en fazla 2 mlr € / 50 mn hisse, 31 Mar 2027’ye kadar açık"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:siemens-energy",
-      tur: "buyback",
-      tutar_musd: 2200,
-      kesinlik: 1.0,
-      gerekce: "Üçüncü dilim tavanı 2 mlr €; açık piyasa alımı 31 Mar 2027’ye kadar"
-    }
-  ]
+  sermaye: []
 });

@@ -44,13 +44,5 @@ window.DELTAS.push({
       gerekce: "Apollo öncül borç görüşmesi imzasız; 9 Eki kilit açılmadı, 8-K yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:constellation",
-      tur: "sozlesme",
-      tutar_musd: 4300,
-      kesinlik: 0.9,
-      gerekce: "Şirket: PPA 11 ünitede uprate için >4,3 mlr $ yatırım; Google nakit tutarı açıklanmadı"
-    }
-  ]
+  sermaye: []
 });

@@ -43,13 +43,5 @@ window.DELTAS.push({
       gerekce: "SpaceX kurulundan Harrison istifa (Alphabet çatışma gerekçesi). Stake devam. İlişki sürtünmesi, sermaye olayı değil"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:spacex",
-      tur: "yonetisim-8k",
-      tutar: null,
-      kesinlik: 0.95,
-      gerekce: "6 Kas 8-K: Donald Harrison Class B Director istifa (anlaşmazlık yok). Musk Alphabet conflicts. Bloomberg bağımsızlar Tesla merger weigh. Saf sermaye değil, yönetişim"
-    }
-  ]
+  sermaye: []
 });

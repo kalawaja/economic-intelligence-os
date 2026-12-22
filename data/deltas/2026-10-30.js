@@ -43,24 +43,5 @@ window.DELTAS.push({
       gerekce: "Önceki Q3 negatif FCF + yüksek capex kılavuz tuttu. Yeni eşik yok; AI sermayesi akışı devam"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:microsoft",
-      tutar_musd: 25000,
-      kesinlik: 0.85,
-      aciklama: "29 Eki: $25 mlr $ senior notes fiyatlandı (kapanış 4 Kasım). Capex dahil genel kurumsal — borç."
-    },
-    {
-      sirket: "sirket:amazon",
-      tutar_musd: 77300,
-      kesinlik: 0.9,
-      aciklama: "29 Eki Q3: cash CapEx $77,3 mlr $, 2026 kılavuz ~$220 mlr $ tuttu. TTM FCF negatif — harcama."
-    },
-    {
-      sirket: "sirket:spacex",
-      tutar_musd: 0,
-      kesinlik: 0.6,
-      aciklama: "29 Eki: 418 konut alımı teklifi (Colossus II, dava şartı). Yerel sermaye dağıtımı — teklif."
-    }
-  ]
+  sermaye: []
 });

@@ -4,6 +4,9 @@ window.DELTAS.push({
   tarih: "2026-12-21",
   rapor: "raporlar/gunluk/2026-12-21.html",
   ozet: "Nvidia Sheba Sderot sağlık AI merkezi (~$21 mn hibe, compute) + Siemens Energy Mısır €2,7 mlr $ / 12 yıl servis + Hürmüz 19:9/20:8/21:0 düşük restricted — sıkılaşan darlık ayakta",
+  dugumler: [
+    { id: "tema:enerji", tur: "tema", ad: "Enerji" }
+  ],
   etkiler: [
     {
       sirket: "sirket:nvidia",

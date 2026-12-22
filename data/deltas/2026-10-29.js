@@ -43,30 +43,5 @@ window.DELTAS.push({
       gerekce: "SpaceX çip alımı için ~40 mlr $ lease taahhüt (Vera Rubin) önceki, sipariş bağlandı taahhüt. Alphabet/Microsoft yüksek capex talep destekliyor. Yeni IR teyidi yok"
     }
   ],
-  sermaye: [
-    {
-      sirket: "sirket:alphabet",
-      tutar_musd: 51400,
-      kesinlik: 0.9,
-      aciklama: "28 Eki Q3: çeyrek capex $51,4 mlr $, 2026 kılavuz $195-205 mlr $ tuttu, 2027 önemli artış. Negatif FCF $9,1 mlr $ — harcama."
-    },
-    {
-      sirket: "sirket:microsoft",
-      tutar_musd: 45200,
-      kesinlik: 0.9,
-      aciklama: "28 Eki Q3: capex $45,2 mlr $ (projeksiyon altı), FCF pozitif $18,6 mlr $, Azure +48 %. Harcama."
-    },
-    {
-      sirket: "sirket:spacex",
-      tutar_musd: 40000,
-      kesinlik: 0.75,
-      aciklama: "Önceki: 26 Eki IR/8-K Apollo ~40 mlr $ master finance lease bağlayıcı taahhüt (Nvidia Vera Rubin). Kapanış beklenen yıl sonu — taahhüt."
-    },
-    {
-      sirket: "sirket:meta",
-      tutar_musd: 95000,
-      kesinlik: 0.6,
-      aciklama: "Önceki: ~95-97,5 mlr $ equity planı (common + preferred + ATM). ATM zamanı belirsiz — plan."
-    }
-  ]
+  sermaye: []
 });
