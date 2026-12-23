@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapor — Ağ Haritası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/rapor.css" />
+</head>
+<body>
+  <nav class="rapor-ust"><a href="../../index.html">← Ağ Haritası</a></nav>
+  <article id="rapor"></article>
+  <script type="text/markdown" id="icerik">
+# Günlük Rapor — 23 Aralık 2026
+
+*Economic Intelligence OS — pencere: 22–23 Ara*
+
+---
+
+## 🔴 Tez: S&P Global Ratings Nvidia’yı AA’dan AA-’ye indirdi (yönetişim/ihracat incelemesi) + Huang interim ekip ve çip kiralama modeli + Amazon Beaver Valley 20 yıl ~1,9 GW nükleer PPA + SpaceX Flight 16 ship catch (ilk double catch) + Hürmüz 22:7 / 23 düşük restricted — sıkılaşan darlık ayakta, kredi/yönetişim baskısı, enerji ofseti, orbital reusability, kısıt sürüyor
+
+22–23 Ara penceresinde S&P Global Ratings 22 Ara Nvidia’nın uzun vadeli kredi notunu AA’dan AA-’ye indirdi; yönetişim zafiyeti, ihracat incelemesi ve malzeme kontrol zayıflıkları gerekçe (Reuters 22 Ara). Huang No Priors podcast’te interim operating team (CFO + satış/tedarik), ~1 yıl notice succession plan ve çip sahipliğini koruyarak kiralama modeli (leakage önleme) açıkladı (Reuters 22 Ara). Amazon Vistra ile Beaver Valley mevcut ~1.872 MW için 20 yıl PPA imzaladı (2027 başlangıç, 2029 tam) + 960 MW Xe-100 SMR fizibilite fonu (Vistra 8-K/PR 21-22 Ara). SpaceX Flight 16 ship upper stage tower catch 22 Ara tamamlandı, ilk double catch (booster + ship), Musk “good shape, reflown” (BBC/Space 22 Ara). Hürmüz AIS-görünür 22 Ara 7 geçiş, 23 sabah düşük restricted (7d ~9, ~%10 baseline). Diğer 23 ad + darboğaz taramasında yeni IR/ajans eşiği yok. Dönemsel sıkılaşan darlık ayakta. Yarının testi: Trump imzası/veto veya Hürmüz 50+ veya Amazon FID.
+
+## ⚡ Bugün işe yarayanlar
+
+- **Nvidia S&P downgrade + model:** AA- not, interim ekip, rental model. Kim: kredi/yönetişim + ihracat kontrolü. Yarına: daha fazla not veya uygulama.
+- **Amazon nükleer PPA:** 20y ~1,9 GW Beaver Valley + SMR fizibilite. Kim: enerji kısıtı ofseti. Yarına: FID veya ramp.
+- **SpaceX double catch:** Ship catch tamam, ilk full recovery. Kim: reusability. Yarına: reflight.
+- **Hürmüz AIS düşük:** 22:7, 23 düşük restricted. Kim: ofset yok. Yarına: 50+ veya resmi açılış.
+
+## 🧭 Yön teyidi
+
+Son dönemsel (29 Ağu–17 Eyl): **sıkılaşan darlık — yatay-aşağı ve dar**. Bugün: **ayakta, kredi/yönetişim baskısı, enerji ofseti, orbital ilerleme, kısıt sürüyor**. Hürmüz/Çin/yönetişim devam. Geçersizleşme: (a) Aramco tam hat + Brent kalıcı <95; (b) Çin kargo + Hürmüz 50+ ve isabet durması; (c) hyperscaler capex kesimi veya bellek arz gevşemesi.
+
+## 🧱 Hareket eden darboğaz
+
+**humruz-ais:** kısıt teyidi devam (22:7 / 23 düşük, 7d ~9 restricted). **nvidia-ihracat / yönetişim:** S&P not indirimi + rental model. Diğerleri durağan (Çin yakıt teyitsiz, HBM/CoWoS devam).
+
+## 💰 Sermaye
+
+Amazon 20 yıl ~1,9 GW nükleer PPA (imzalı, Vistra 8-K). Yeni ATM / büyük 8-K hisse / 13D / kilit emilim yok. Kotasyon ≠ sermaye.
+
+## 🌡️ Termometre
+
+**4/18 YÜKSELMİŞ** — termometre alarmı yok. Saha: Hürmüz restricted (22:7). 10Y ~%4,98-5,01 izlemede; VIX ~17,35 normal. SP500 ~%6 rekor altı. Fed artırım sonrası.
+
+## 📡 Sinyaller
+
+- S&P Nvidia AA → AA- (Reuters 22 Ara).
+- Huang interim team + chip rental model (Reuters 22 Ara).
+- Amazon-Vistra 20y ~1,9 GW PPA + 960 MW SMR fizibilite (Vistra PR/8-K 21-22 Ara).
+- SpaceX Flight 16 ship catch, first double catch (BBC/Space 22 Ara).
+- Hürmüz 22 Ara 7 geçiş, 23 düşük (hormuz.now).
+
+---
+
+*Kaynaklar: Reuters 22 Ara S&P/Nvidia podcast; Vistra PR/8-K 21-22 Ara Amazon PPA; BBC/Space 22 Ara SpaceX ship catch; hormuz.now 22-23 Ara AIS. Dönemsel: raporlar/donemsel/2026-09-17.md.*
+
+*Bu rapor analitik haritadır; yatırım tavsiyesi değildir.*
+  </script>
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script>
+    const md = document.getElementById("icerik").textContent;
+    document.getElementById("rapor").innerHTML = marked.parse(md);
+  </script>
+</body>
+</html>
