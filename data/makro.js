@@ -100,14 +100,44 @@ window.MAKRO = {
     }
   ],
   bilgi_kartlari: [
-    { id: "hy-oas", ad: "HY OAS", deger: "~355 bp", durum: "normal", puanli: false, detay: "Stabil.", kaynak: "ICE BofA" },
-    { id: "sp500-seviye", ad: "S&P 500", deger: "~7.419", durum: "normal", puanli: false, detay: "Rekor altı.", kaynak: "S&P" },
-    { id: "nfci", ad: "NFCI", deger: "önceki", durum: "normal", puanli: false, detay: "Son veri.", kaynak: "Chicago Fed" },
-    { id: "sahm", ad: "Sahm Kuralı", deger: "normal", durum: "normal", puanli: false, detay: "Eşik altı.", kaynak: "FRED" },
-    { id: "enflasyon-beklenti", ad: "Enflasyon Beklentisi", deger: "önceki", durum: "normal", puanli: false, detay: "Stabil.", kaynak: "BEA" },
-    { id: "fed-fon", ad: "Fed Fon", deger: "%4,00-4,25", durum: "normal", puanli: false, detay: "Artırım sonrası.", kaynak: "Fed" },
-    { id: "usd-try", ad: "USD/TRY", deger: "~35", durum: "normal", puanli: false, detay: "Band.", kaynak: "spot" },
-    { id: "tcmb-faiz", ad: "TCMB Faiz", deger: "önceki", durum: "normal", puanli: false, detay: "Son karar.", kaynak: "TCMB" },
-    { id: "bis", ad: "BIS", deger: "önceki", durum: "normal", puanli: false, detay: "Son rapor.", kaynak: "BIS" }
+    {
+      ad: "Hürmüz AIS",
+      deger: "düşük restricted",
+      durum: "izleme",
+      detay: "28 Ara 5 geçiş (4 in/1 out, 3 tanker), 29 Ara sabah 0; 7d ~8,4 (~%10 baseline). UKMTO 28 Ara tanker isabeti (Warning 276-26).",
+      esik: "50+ gemi normal",
+      kaynak: "hormuz.now / UKMTO"
+    },
+    {
+      ad: "SK Hynix HBM4E",
+      deger: "8-High production start",
+      durum: "izleme",
+      detay: "27 Ara mass production start devam (samples/qualification, full volume teyitsiz). Specs: 32GB, >16 Gbps, >4.1 TB/s.",
+      esik: "volume veya qualification teyidi",
+      kaynak: "SK IR/Reuters"
+    },
+    {
+      ad: "Nvidia Kredi / Model",
+      deger: "AA- + imzasız yasa",
+      durum: "izleme",
+      detay: "S&P AA→AA-. Trump 27 Ara: Export Controls Modernization Act imzasız, veto yok, 1 Oca 2027 yürürlük.",
+      esik: "Commerce lisans kuralı veya uygulama",
+      kaynak: "Reuters"
+    },
+    {
+      ad: "Amazon Nükleer PPA",
+      deger: "20y ~1,9 GW",
+      durum: "izleme",
+      detay: "21-22 Ara: Beaver Valley mevcut kapasite 20y PPA + 960 MW SMR fizibilite. 29 Ara: yeni imzalı PPA yok.",
+      esik: "FID veya ramp",
+      kaynak: "Vistra PR/8-K"
+    },
+    {
+      ad: "USD/TRY",
+      deger: "~51,6",
+      durum: "normal",
+      detay: "TCMB 29.12.2026: alış 51,5831 / satış 51,6761. 28.12.2026: alış 51,5575 / satış 51,6504.",
+      kaynak: "TCMB"
+    }
   ]
 };
