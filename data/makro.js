@@ -2,29 +2,29 @@
 // Şema: gostergeler[].durum = "normal" | "izleme" | "alarm"
 // Puan: izleme=1, alarm=2; puanli:false kartlar termometreye sayılmaz.
 window.MAKRO = {
-  tarih: "2026-12-28",
+  tarih: "2026-12-29",
   puan: 4,
   azami: 18,
   seviye: "YÜKSELMİŞ",
-  ozet: "Termometre 4/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (26:9 / 27:8, 7d ~8) + SK Hynix HBM4E 8-High production start. 10Y ~%5,02 izlemede; VIX ~14,8 normal. SP500 rekor altı. Fed artırım sonrası.",
+  ozet: "Termometre 4/18 YÜKSELMİŞ — termometre alarmı yok. Saha: Hürmüz restricted (28:5 / 29:0, 7d ~8) + Hürmüz tanker isabeti + Trump yasası imzasız. 10Y ~%5,04 izlemede; VIX ~15,4 normal. SP500 rekor altı. Fed artırım sonrası.",
   gostergeler: [
     {
       id: "getiri-egrisi",
       ad: "Getiri Eğrisi (10Y−2Y)",
-      deger: "~+0,17 / 10Y %5,02",
+      deger: "~+0,19 / 10Y %5,04",
       durum: "izleme",
       puanli: true,
-      detay: "28 Ara 10Y ~%5,02. Seviye %5,00 bandı üzerinde.",
+      detay: "29 Ara 10Y ~%5,04. Seviye %5,00 bandı üzerinde.",
       esik: "< +0,50 izleme · < 0 alarm",
       kaynak: "MarketWatch TNX / H.15"
     },
     {
       id: "vix",
       ad: "VIX (Oynaklık)",
-      deger: "~14,82",
+      deger: "~15,4",
       durum: "normal",
       puanli: true,
-      detay: "Son kapanış ~14,82. ≥20 izleme eşiğinin altında, 30 alarm altında.",
+      detay: "Son kapanış ~15,4. ≥20 izleme eşiğinin altında, 30 alarm altında.",
       esik: "≥ 20 izleme · ≥ 30 alarm",
       kaynak: "Cboe VIX"
     },
@@ -54,7 +54,7 @@ window.MAKRO = {
       deger: "~93 $",
       durum: "normal",
       puanli: true,
-      detay: "28 Ara band ~93 $. 100 $ alarm eşiği altında.",
+      detay: "29 Ara band ~93 $. 100 $ alarm eşiği altında.",
       esik: "> 100 $ izleme/alarm",
       kaynak: "ICE Brent"
     },
@@ -100,37 +100,14 @@ window.MAKRO = {
     }
   ],
   bilgi_kartlari: [
-    {
-      ad: "Hürmüz AIS",
-      deger: "düşük restricted",
-      durum: "izleme",
-      detay: "26 Ara 9 geçiş, 27 Ara 8 (7d ~8, ~%9 normal). Restricted.",
-      esik: "50+ gemi normal",
-      kaynak: "hormuz.now"
-    },
-    {
-      ad: "SK Hynix HBM4E",
-      deger: "8-High production start",
-      durum: "izleme",
-      detay: "27 Ara mass production start (samples/qualification). Specs: 32GB, >16 Gbps, >4.1 TB/s.",
-      esik: "volume veya qualification teyidi",
-      kaynak: "SK IR/Reuters"
-    },
-    {
-      ad: "Nvidia Kredi / Model",
-      deger: "AA- + rental",
-      durum: "izleme",
-      detay: "S&P AA→AA-. Trump imza taahhüdü ile ihracat kontrolü netleşme bekliyor.",
-      esik: "imza veya daha fazla not",
-      kaynak: "Reuters"
-    },
-    {
-      ad: "Amazon Nükleer PPA",
-      deger: "20y ~1,9 GW",
-      durum: "izleme",
-      detay: "21-22 Ara: Beaver Valley mevcut kapasite 20y PPA + 960 MW SMR fizibilite.",
-      esik: "FID veya ramp",
-      kaynak: "Vistra PR/8-K"
-    }
+    { id: "hy-oas", ad: "HY OAS", deger: "~355 bp", durum: "normal", puanli: false, detay: "Stabil.", kaynak: "ICE BofA" },
+    { id: "sp500-seviye", ad: "S&P 500", deger: "~7.419", durum: "normal", puanli: false, detay: "Rekor altı.", kaynak: "S&P" },
+    { id: "nfci", ad: "NFCI", deger: "önceki", durum: "normal", puanli: false, detay: "Son veri.", kaynak: "Chicago Fed" },
+    { id: "sahm", ad: "Sahm Kuralı", deger: "normal", durum: "normal", puanli: false, detay: "Eşik altı.", kaynak: "FRED" },
+    { id: "enflasyon-beklenti", ad: "Enflasyon Beklentisi", deger: "önceki", durum: "normal", puanli: false, detay: "Stabil.", kaynak: "BEA" },
+    { id: "fed-fon", ad: "Fed Fon", deger: "%4,00-4,25", durum: "normal", puanli: false, detay: "Artırım sonrası.", kaynak: "Fed" },
+    { id: "usd-try", ad: "USD/TRY", deger: "~35", durum: "normal", puanli: false, detay: "Band.", kaynak: "spot" },
+    { id: "tcmb-faiz", ad: "TCMB Faiz", deger: "önceki", durum: "normal", puanli: false, detay: "Son karar.", kaynak: "TCMB" },
+    { id: "bis", ad: "BIS", deger: "önceki", durum: "normal", puanli: false, detay: "Son rapor.", kaynak: "BIS" }
   ]
 };
