@@ -7,8 +7,9 @@ birikir. Yazı günlük rapordadır; bu site aynı bilginin haritasıdır.
 Canlı panel: [economic-intelligence-os-three.vercel.app](https://economic-intelligence-os-three.vercel.app)
 Kaynak: [github.com/kalawaja/economic-intelligence-os](https://github.com/kalawaja/economic-intelligence-os)
 
-Statik sitedir (HTML + JS). Sunucu, veritabanı, build yok. `main`'e push
-Vercel'i günceller.
+Statik sitedir (HTML + JS). Sunucu ve veritabanı yok. Vercel derlemesi
+yalnızca `data/manifest.js` dosyasını `data/deltas/` içeriğinden üretir;
+diğer dosyalar olduğu gibi yayınlanır. `main`'e push Vercel'i günceller.
 
 ## Panel nasıl okunur
 
@@ -59,7 +60,7 @@ Aynı commit'te şunlar gider (`rapor: YYYY-AA-GG`):
 1. `raporlar/gunluk/YYYY-AA-GG.md` — kanonik metin
 2. `raporlar/gunluk/YYYY-AA-GG.html` — okunur ikiz
 3. `data/deltas/YYYY-AA-GG.js` — o günün düğüm / bağ / etki / sermaye + isteğe bağlı `ozet`
-4. `data/manifest.js` — yeni tarih **yalnızca sona eklenir** (`node arac/manifest-ekle.js YYYY-AA-GG`). Dosya baştan yazılmaz; eskiler silinmez, sıra değişmez
+4. `data/manifest.js` — yeni tarih **yalnızca sona eklenir** (`node arac/manifest-ekle.js YYYY-AA-GG`). Dosya baştan yazılmaz; eskiler silinmez, sıra değişmez. Yayın listesi derlemede `data/deltas/` dosyalarından kurulur
 5. `data/makro.js` — o günün makro okuması (dosya üzerine yazılır)
 
 Delta şeması: `data/schema.md`. Kimlik kuralı: küçük harf, Türkçe karaktersiz, tireli (`sirket:nvidia`). Var olan id yeniden icat edilmez.
@@ -92,6 +93,7 @@ HTML ikizi kısayolu: `python3 arac/rapor-html.py raporlar/gunluk/YYYY-AA-GG.md`
     arac/dogrula.js          veri doğrulama
     arac/manifest-ekle.js    manifest sonuna tek satır
     arac/manifest-kontrol.js ekleme kilidi (eksik girdiye durur)
+    arac/manifest-uret.js    listeyi data/deltas/ dosyalarından kurar
     arac/rapor-html.py       md → html ikiz
     docs/gunluk-akis.md     günlük talimat + html şablonu
 

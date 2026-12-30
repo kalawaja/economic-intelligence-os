@@ -20,8 +20,17 @@ Commit öncesi (ve kanca, kuruluysa):
 
 Önceki bir id eksikse, sırası bozulduysa, JS ayrışmıyorsa veya id'nin
 `data/deltas/<id>.js` dosyası yoksa komut 1 ile çıkar. İstisna: tabanda
-delta dosyası hiç bulunmayan boş referans düşürülebilir. Kanca kurulumu:
+delta dosyası hiç bulunmayan boş referans düşürülebilir. Taban manifest
+disk ile uyumsuzsa ekleme kıyası atlanır; aday yine diskteki dosyalarla
+örtüşmek zorundadır. Kanca kurulumu:
 
     git config core.hooksPath .githooks
+
+Yayınlanan site `data/manifest.js` içeriğine güvenmez. Vercel derlemesi
+`node arac/manifest-uret.js` çalıştırır ve listeyi `data/deltas/` içindeki
+dosyalardan kurar. `main`'e düşen bozuk manifest GitHub Action
+`manifest-onar` ile aynı betikle onarılır. Elle onarım:
+
+    node arac/manifest-uret.js
 
 `durum-notu.md` commit edilmez. `git add -A` kullanılmaz.

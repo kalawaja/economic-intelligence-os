@@ -2,7 +2,9 @@
 /* data/manifest.js yalnızca eklenir; baştan yazılan eksik liste commit'i durdurur.
    Taban listesinde olup delta dosyası hiç bulunmayan boş referans düşürülebilir:
    onu tutmak da "delta yok" hatası verir, liste kilitlenir. Delta dosyası
-   tabanda duran bir id yine silinemez.
+   tabanda duran bir id yine silinemez. Taban manifesti o revizyondaki delta
+   dosyalarından birini listelemiyorsa ekleme kıyası atlanır; aday yine
+   diskteki dosyalarla örtüşmek zorundadır.
    Kullanım (repo kökünden):
      node arac/manifest-kontrol.js [--taban <git-rev>] [--asama]
    --taban  karşılaştırılacak önceki revizyon (yoksa HEAD)
@@ -35,6 +37,17 @@ function deltaInRev(rev, id) {
     return true;
   } catch {
     return false;
+  }
+}
+
+function deltasInRev(rev) {
+  try {
+    return git(["ls-tree", "-r", "--name-only", rev, "--", "data/deltas"])
+      .split("\n")
+      .filter((name) => name.endsWith(".js"))
+      .map((name) => path.basename(name, ".js"));
+  } catch {
+    return [];
   }
 }
 
@@ -126,24 +139,32 @@ function main() {
 
   const prev = idsFromRev(taban);
   if (prev.files) {
-    const pos = new Map(files.map((id, i) => [id, i]));
-    let last = -1;
-    let droppedDangling = 0;
-    for (const id of prev.files) {
-      if (!pos.has(id)) {
-        if (!deltaOnDisk(id) && !deltaInRev(taban, id)) {
-          droppedDangling++;
+    const tabanDosyalar = deltasInRev(taban);
+    const tabanBozuk =
+      prev.files.some((id) => typeof id !== "string" || !/^\d{4}-\d{2}-\d{2}(-[a-z0-9-]+)?$/.test(id)) ||
+      tabanDosyalar.some((id) => !prev.files.includes(id));
+    if (tabanBozuk) {
+      console.log(`UYARI: ${taban} manifesti disk ile uyumsuz; ekleme kıyası atlandı`);
+    } else {
+      const pos = new Map(files.map((id, i) => [id, i]));
+      let last = -1;
+      let droppedDangling = 0;
+      for (const id of prev.files) {
+        if (!pos.has(id)) {
+          if (!deltaOnDisk(id) && !deltaInRev(taban, id)) {
+            droppedDangling++;
+            continue;
+          }
+          errors.push(`silinmiş girdi (${taban} içinde vardı): ${id}`);
           continue;
         }
-        errors.push(`silinmiş girdi (${taban} içinde vardı): ${id}`);
-        continue;
+        const at = pos.get(id);
+        if (at < last) errors.push(`sıra bozuldu (${taban} sırası): ${id}`);
+        last = Math.max(last, at);
       }
-      const at = pos.get(id);
-      if (at < last) errors.push(`sıra bozuldu (${taban} sırası): ${id}`);
-      last = Math.max(last, at);
-    }
-    if (files.length + droppedDangling < prev.files.length) {
-      errors.push(`girdi sayısı azaldı: ${prev.files.length} → ${files.length}`);
+      if (files.length + droppedDangling < prev.files.length) {
+        errors.push(`girdi sayısı azaldı: ${prev.files.length} → ${files.length}`);
+      }
     }
   } else if (prev.unreadable) {
     console.log(`UYARI: ${taban} manifesti okunamadı (${prev.unreadable}); ekleme kıyası atlandı`);
