@@ -1,1 +1,62 @@
-PLACEHOLDER_HTML
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rapor — Ağ Haritası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fragment+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/rapor.css" />
+</head>
+<body>
+  <nav class="rapor-ust"><a href="../../index.html">← Ağ Haritası</a></nav>
+  <article id="rapor"></article>
+  <script type="text/markdown" id="icerik">
+# Günlük Rapor — 30 Aralık 2026
+
+*Economic Intelligence OS — pencere: 29–30 Ara*
+
+---
+
+## 🔴 Tez: Hürmüz yeni tanker isabeti (UKMTO 279-26, 29 Ara inbound tanker, mürettebat güvende, çevresel etki yok) + AIS 28:7 / 29:4 / 30 sabah 0 düşük restricted (7d ~7,4, ~%9 baseline) + Nvidia müşteri diversifikasyonu (Reuters 29 Ara: Google TPU 2027 hacim eşleşmesi + Meta Crux 2027 TPU kiralama) — sıkılaşan darlık ayakta, enerji kısıtı isabetle teyit, AI çip talebi müşteri ofsetine kayıyor, ihracat kontrolü netleşme yolu sürüyor
+
+29–30 Ara penceresinde Hürmüz’de 29 Ara UKMTO tanker isabeti teyit (Warning 279-26, inbound tanker, mürettebat güvende, çevresel etki yok). AIS-görünür 28 Ara 7 geçiş, 29 Ara 4 (1 in/3 out), 30 Ara sabah 0; 7d ortalama ~7,4 (~%9 pre-crisis baseline; hormuz.now). Reuters 29 Ara: Nvidia müşterileri diversifiye ediyor; Google TPU üretim hacmi 2027’de Nvidia’yı eşleştirmeyi bekliyor, Meta Crux AI (Google/Blackstone) 2027 TPU kapasitesinin büyük kısmını kiralıyor. Export Controls Modernization Act imzasız yasalaşma yolu sürüyor (1 Oca 2027). Diğer 23 ad + darboğaz taramasında yeni IR/ajans eşiği yok. Dönemsel sıkılaşan darlık ayakta. Yarının testi: Hürmüz 50+ veya resmi açılış; Nvidia lisans kuralı netleşmesi; Google/Meta TPU ofset teyidi.
+
+## ⚡ Bugün işe yarayanlar
+
+- **Hürmüz isabet + AIS düşük:** UKMTO 279-26 inbound tanker isabeti + 28:7 / 29:4 / 30:0 restricted. Kim: enerji kısıtı isabetle teyit, ofset yok. Yarına: 50+ veya isabet durması.
+- **Nvidia müşteri ofset:** Google TPU 2027 hacim eşleşmesi + Meta Crux kiralama (Reuters 29 Ara). Kim: AI çip talebi diversifiye, Nvidia pay baskısı. Yarına: TPU volume veya kiralama teyidi.
+- **Çip yasası yolu:** İmzasız yasalaşma sürüyor (1 Oca). Kim: ihracat kontrolü netleşme, Nvidia/ASML etkilenir. Yarına: Commerce lisans kuralı veya uygulama.
+- **Diğer adlar:** Tarama sıfır yeni eşik. Yarına: yeni IR.
+
+## 🧭 Yön teyidi
+
+Son dönemsel (29 Ağu–17 Eyl): **sıkılaşan darlık — yatay-aşağı ve dar**. Bugün: **ayakta, enerji kısıtı isabetle teyit, AI çip talebi müşteri ofsetine kayıyor**. Hürmüz/Çin/yönetişim devam. Geçersizleşme: (a) Aramco tam hat + Brent kalıcı <95; (b) Çin kargo + Hürmüz 50+ ve isabet durması; (c) hyperscaler capex kesimi veya bellek arz gevşemesi.
+
+## 🦃 Hareket eden darboğaz
+
+**humruz-ais:** kısıt isabetle teyit (UKMTO 279-26 inbound tanker isabeti + 28:7 / 29:4 / 30:0, 7d ~7,4 restricted). Diğerleri durağan (Çin yakıt teyitsiz, hbm-cowos samples devam, nvidia-ihracat yasalaşma imza bekliyor).
+
+## 💰 Sermaye
+
+Yeni ATM / büyük 8-K hisse / 13D / kilit emilim / imzalı PPA yok. Kotasyon ≠ sermaye.
+
+## 🌡️ Termometre
+
+**4/18 YÜKSELMİŞ** — termometre alarmı yok. Saha: Hürmüz restricted (28:7 / 29:4 / 30:0) + tanker isabeti. 10Y ~%5,07 izlemede; VIX ~15,55 normal. SP500 rekor altı. Fed artırım sonrası.
+
+## 📡 Sinyaller
+
+- UKMTO Warning 279-26: 29 Ara inbound tanker isabet (mürettebat güvende, çevresel etki yok).
+- Hürmüz AIS 28 Ara 7, 29 Ara 4, 30 Ara sabah 0; 7d ~7,4 (~%9 baseline, hormuz.now).
+- Reuters 29 Ara: Google TPU 2027 üretim hacmi Nvidia’yı eşleştirmeyi bekliyor; Meta Crux AI 2027 TPU kapasitesinin büyük kısmını kiralıyor.
+- Export Controls Modernization Act imzasız yasalaşma yolu sürüyor (1 Oca 2027).
+- 10Y 29 Ara kapanış ~%5,07; VIX ~15,55.
+  </script>
+  <script src="../../assets/vendor/marked.min.js"></script>
+  <script>
+    document.getElementById("rapor").innerHTML = marked.parse(document.getElementById("icerik").textContent);
+  </script>
+</body>
+</html>
