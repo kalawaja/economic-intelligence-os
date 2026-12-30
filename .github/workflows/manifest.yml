@@ -39,3 +39,4 @@ jobs:
               node arac/manifest-kontrol.js --taban "$taban"
               ;;
           esac
+          node arac/manifest-uret.js --dogrula

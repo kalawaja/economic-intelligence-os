@@ -99,15 +99,27 @@
   <script>
     window.DELTAS = [];
     (function () {
+      var ham = window.DELTA_FILES;
+      if (!Array.isArray(ham)) ham = window.MANIFEST;
+      var dosyalar = [];
+      if (Array.isArray(ham)) {
+        for (var k = 0; k < ham.length; k++) {
+          var id = ham[k];
+          if (typeof id === "string" && /^\d{4}-\d{2}-\d{2}(-[a-z0-9-]+)?$/.test(id)) dosyalar.push(id);
+        }
+      } else {
+        console.error("delta listesi okunamadı");
+      }
+      window.DELTA_FILES = dosyalar;
       var i = 0;
       function sonraki() {
-        if (i >= window.DELTA_FILES.length) {
+        if (i >= dosyalar.length) {
           window.DELTAS_READY = true;
           window.dispatchEvent(new Event("deltas-ready"));
           return;
         }
         var s = document.createElement("script");
-        s.src = "data/deltas/" + window.DELTA_FILES[i++] + ".js";
+        s.src = "data/deltas/" + dosyalar[i++] + ".js";
         s.onload = sonraki;
         s.onerror = function () { console.error("delta yüklenemedi:", s.src); sonraki(); };
         document.head.appendChild(s);

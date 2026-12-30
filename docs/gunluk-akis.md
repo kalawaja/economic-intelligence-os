@@ -37,6 +37,8 @@ deltasını da üret:
    veya `PLACEHOLDER_MANIFEST` / `window.MANIFEST` yedeğinden yazılan tam liste
    eski girdileri siler. Yapılacak tek şey, eklenecek uzantısız id'yi söylemek
    (`YYYY-AA-GG` veya `YYYY-AA-GG-ek`). Dosyanın kendisini yanıtına koyma.
+   Yayın yine de `data/deltas/` dosyalarından kurulur (`manifest-uret.js`);
+   bu, bozuk yazımı meşru kılmaz.
 4. Raporu iki biçimde kaydet: `raporlar/gunluk/YYYY-AA-GG.md` (kanonik metin)
    ve `raporlar/gunluk/YYYY-AA-GG.html` (okunabilir ikiz —
    `docs/gunluk-akis.md` içindeki şablona markdown aynen gömülür; şablondaki
@@ -76,10 +78,17 @@ satırlar ve sıra durur.
 
 `node arac/manifest-kontrol.js` zorunludur: önceki id eksikse, sıra
 bozulduysa veya delta dosyası yoksa çıkar ve commit kancası da aynı kontrolü
-yapar. `node arac/dogrula.js` de zorunludur: çıkış kodu 0 olmalı. Sık
-hatalar: etki alanında `id` yerine `sirket`, izin verilmeyen `yon`,
-eksik `.html` ikizi, `tema:` öneksiz konu, sermayede `hedef`/`tip` yerine
-başka alan adları.
+yapar. Taban zaten bozuksa kıyas atlanır; listedeki her id'nin dosyası
+olmalı ve diskteki her dosya listede durmalıdır. `node arac/dogrula.js` de
+zorunludur: çıkış kodu 0 olmalı. Sık hatalar: etki alanında `id` yerine
+`sirket`, izin verilmeyen `yon`, eksik `.html` ikizi, `tema:` öneksiz konu,
+sermayede `hedef`/`tip` yerine başka alan adları.
+
+Vercel her dağıtımda (`create_deployment` ile seçilen git sha dahil)
+`node arac/manifest-uret.js` çalıştırır; yayınlanan `data/manifest.js`
+o sha'daki `data/deltas/` dosyalarından yazılır. Çıktı yolları aynı kalır.
+`main`'e bozuk liste düşerse `manifest-onar` Action aynı betikle onarıp
+commit eder.
 
 1-2 dakika içinde GitHub Pages sitesi de güncellenir; yerelde `index.html`
 zaten anında günceldir.
