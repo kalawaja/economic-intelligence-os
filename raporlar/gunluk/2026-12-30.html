@@ -53,10 +53,17 @@ Yeni ATM / büyük 8-K hisse / 13D / kilit emilim / imzalı PPA yok. Kotasyon �
 - Reuters 29 Ara: Google TPU 2027 üretim hacmi Nvidia’yı eşleştirmeyi bekliyor; Meta Crux AI 2027 TPU kapasitesinin büyük kısmını kiralıyor.
 - Export Controls Modernization Act imzasız yasalaşma yolu sürüyor (1 Oca 2027).
 - 10Y 29 Ara kapanış ~%5,07; VIX ~15,55.
+
+---
+
+*Kaynaklar: UKMTO Warning 279-26 (29 Ara); hormuz.now 28-30 Ara AIS; Reuters 29 Ara Nvidia diversifikasyon; dönemsel raporlar/donemsel/2026-09-17.md.*
+
+*Bu rapor analitik haritadır; yatırım tavsiyesi değildir.*
   </script>
   <script src="../../assets/vendor/marked.min.js"></script>
   <script>
-    document.getElementById("rapor").innerHTML = marked.parse(document.getElementById("icerik").textContent);
+    const md = document.getElementById("icerik").textContent;
+    document.getElementById("rapor").innerHTML = marked.parse(md);
   </script>
 </body>
 </html>
